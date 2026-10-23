@@ -17,7 +17,6 @@ import {
 import {
   CLOSED_PROFILE_SECTIONS,
   EMPTY_PROFILE_FORM,
-  type CalendarSyncSummary,
   type ProfileForm,
   type ProfileSectionKey,
   type Usage,
@@ -36,15 +35,12 @@ export function ProfilePage() {
   const [personId, setPersonId] = useState<string | undefined>()
   const [snapshot, setSnapshot] = useState<ProfileForm | null>(null)
   const [usage, setUsage] = useState<Usage | null>(null)
-  const [calendarSummary, setCalendarSummary] = useState<CalendarSyncSummary | null>(null)
   const [openSections, setOpenSections] = useState(CLOSED_PROFILE_SECTIONS)
   const [isLoadingProfile, setIsLoadingProfile] = useState(true)
   const [isEditing, setIsEditing] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
   const [isSendingVerification, setIsSendingVerification] = useState(false)
   const [isVerificationCooldown, setIsVerificationCooldown] = useState(false)
-  const [isConnectingCalendar, setIsConnectingCalendar] = useState(false)
-  const [isRetryingSync, setIsRetryingSync] = useState(false)
   const [success, setSuccess] = useState('')
   const [error, setError] = useState('')
   const cooldownTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -64,23 +60,6 @@ export function ProfilePage() {
 
     void api.get<Usage>('/api/v1/usage').then(setUsage).catch(() => undefined)
 
-    const params = new URLSearchParams(window.location.search)
-    const calendarRedirect = params.get('calendar') === 'connected'
-    if (calendarRedirect) {
-      const url = new URL(window.location.href)
-      url.searchParams.delete('calendar')
-      window.history.replaceState({}, '', url.toString())
-    }
-
-    void api.get<CalendarSyncSummary>('/api/v1/calendar/sync/summary')
-      .then(summary => {
-        setCalendarSummary(summary)
-        if (calendarRedirect && summary.connected) {
-          setSuccess('Google Calendar connected successfully')
-          setOpenSections(previous => ({ ...previous, calendar: true }))
-        }
-      })
-      .catch(() => undefined)
   }, [])
 
   useEffect(() => () => {
@@ -142,34 +121,6 @@ export function ProfilePage() {
     }
   }
 
-  const handleConnectGoogleCalendar = async () => {
-    setIsConnectingCalendar(true)
-    setError('')
-    setSuccess('')
-    try {
-      const result = await api.get<{ url: string }>('/api/v1/calendar/google/connect')
-      window.location.assign(result.url)
-    } catch {
-      setError('Could not start Google Calendar connection.')
-      setIsConnectingCalendar(false)
-    }
-  }
-
-  const handleRetryCalendarSync = async () => {
-    setIsRetryingSync(true)
-    setError('')
-    try {
-      await api.post<null>('/api/v1/calendar/sync/retry-failed')
-      const summary = await api.get<CalendarSyncSummary>('/api/v1/calendar/sync/summary')
-      setCalendarSummary(summary)
-      setSuccess('Retry started successfully')
-    } catch {
-      setError('Could not retry failed syncs')
-    } finally {
-      setIsRetryingSync(false)
-    }
-  }
-
   if (isLoadingProfile) return <ProfilePageSkeleton />
 
   const completion = calculateProfileCompletion(form)
@@ -195,12 +146,7 @@ export function ProfilePage() {
       />
       <CalendarSettings
         open={openSections.calendar}
-        summary={calendarSummary}
-        connecting={isConnectingCalendar}
-        retrying={isRetryingSync}
         onToggle={() => toggleSection('calendar')}
-        onConnect={handleConnectGoogleCalendar}
-        onRetry={handleRetryCalendarSync}
       />
       <PlanSection open={openSections.plan} onToggle={() => toggleSection('plan')} />
       <HealthSummarySection open={openSections.report} onToggle={() => toggleSection('report')} personId={personId} personName={`${form.firstName} ${form.lastName}`.trim() || undefined} />

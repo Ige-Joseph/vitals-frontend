@@ -12,7 +12,7 @@ export function AddMedicationModal({
   onSuccess,
   onCancel,
 }: {
-  onSuccess: (calendarSynced?: boolean) => void
+  onSuccess: () => void
   onCancel: () => void
 }) {
   const { requestPermissionAndRegister, pushState } = usePushNotifications()
@@ -115,7 +115,7 @@ export function AddMedicationModal({
     }
 
     try {
-      const result = await api.post<any>('/api/v1/medications', {
+      await api.post<any>('/api/v1/medications', {
         name: form.name.trim(),
         dosage: form.dosage.trim(),
         frequency: form.frequency,
@@ -126,24 +126,7 @@ export function AddMedicationModal({
         aiDraftId: aiDraftId ?? undefined,
       })
 
-      const carePlanId = result?.carePlan?.id
-
-      let calendarSynced = false
-
-      if (carePlanId) {
-        try {
-          const syncResult = await api.post<any>(
-            `/api/v1/calendar/care-plans/${carePlanId}/sync`,
-            {},
-          )
-
-          calendarSynced = syncResult?.synced > 0 && syncResult?.failed === 0
-        } catch {
-          calendarSynced = false
-        }
-      }
-
-      onSuccess(calendarSynced)
+      onSuccess()
     } catch (err) {
       setError(
         err instanceof ApiError

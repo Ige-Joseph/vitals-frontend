@@ -2,7 +2,7 @@ import { Badge, Button, Card, StatusBanner } from '@/components/ui'
 import type { PushState } from '@/hooks/usePushNotifications'
 import type { User } from '@/store/auth.store'
 import { CollapsibleCard, SectionHeader } from './ProfileControls'
-import type { CalendarSyncSummary, Usage } from './profile.types'
+import type { Usage } from './profile.types'
 import { remainingProfileFields } from './profile.utils'
 
 const PUSH_PRESENTATION: Record<PushState, {
@@ -158,64 +158,31 @@ export function NotificationSettings({
 
 export function CalendarSettings({
   open,
-  summary,
-  connecting,
-  retrying,
   onToggle,
-  onConnect,
-  onRetry,
 }: {
   open: boolean
-  summary: CalendarSyncSummary | null
-  connecting: boolean
-  retrying: boolean
   onToggle: () => void
-  onConnect: () => void
-  onRetry: () => void
 }) {
-  const connected = summary?.connected ?? false
-  const failedSyncs = summary?.failedSyncs ?? 0
-  const accent = connected ? '#166534' : 'var(--primary)'
-
   return (
     <CollapsibleCard title="Google Calendar" open={open} onToggle={onToggle} className="animate-fade-up delay-250">
-      <p className="integration-note">Google Calendar integration is coming soon.</p>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', padding: '1rem', background: connected ? '#dcfce7' : 'var(--primary-fixed)', borderRadius: 'var(--radius-xl)' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', padding: '1rem', background: 'var(--primary-fixed)', borderRadius: 'var(--radius-xl)' }}>
           <div style={{ display: 'flex', gap: '0.875rem', alignItems: 'flex-start' }}>
             <div style={{ width: 40, height: 40, borderRadius: '50%', background: 'rgba(255,255,255,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-              <span className="material-symbols-outlined icon-sm icon-filled" style={{ color: connected ? '#16a34a' : 'var(--primary)' }}>
-                {connected ? 'check_circle' : 'event'}
+              <span className="material-symbols-outlined icon-sm" style={{ color: 'var(--primary)' }}>
+                event
               </span>
             </div>
             <div style={{ minWidth: 0, flex: 1 }}>
-              <p style={{ fontFamily: 'var(--font-headline)', fontWeight: 700, fontSize: '0.9rem', color: accent }}>
-                {connected ? 'Google Calendar connected' : 'Sync care reminders'}
+              <p style={{ fontFamily: 'var(--font-headline)', fontWeight: 700, fontSize: '0.9rem', color: 'var(--primary)' }}>
+                Coming soon
               </p>
-              <p style={{ fontSize: '0.8125rem', color: accent, opacity: 0.85, marginTop: '0.25rem', lineHeight: 1.5 }}>
-                {connected
-                  ? 'Your care reminders can now sync with Google Calendar.'
-                  : 'Keep managing your care reminders in Vitals.'}
+              <p style={{ fontSize: '0.8125rem', color: 'var(--primary)', opacity: 0.85, marginTop: '0.25rem', lineHeight: 1.5 }}>
+                Google Calendar integration is coming soon. Your medication reminders and push notifications in Vitals still work.
               </p>
-              {summary?.accountEmail ? <p style={{ fontSize: '0.75rem', marginTop: '0.5rem', color: accent, opacity: 0.85, wordBreak: 'break-word' }}>Connected as {summary.accountEmail}</p> : null}
             </div>
           </div>
-          <Button variant="secondary" size="sm" onClick={onConnect} disabled={connecting} icon={connecting ? 'hourglass_top' : connected ? 'sync' : 'link'} style={{ width: '100%', justifyContent: 'center' }}>
-            {connecting ? 'Connecting…' : connected ? 'Reconnect' : 'Connect'}
-          </Button>
         </div>
-
-        {failedSyncs > 0 ? (
-          <div style={{ padding: '1rem', borderRadius: 'var(--radius-xl)', background: 'var(--error-container)', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-            <div>
-              <p style={{ fontWeight: 700, fontSize: '0.875rem', color: 'var(--error)' }}>Some calendar events failed to sync</p>
-              <p style={{ fontSize: '0.8125rem', color: 'var(--error)', marginTop: '0.25rem' }}>Failed syncs: {failedSyncs}</p>
-            </div>
-            <Button size="sm" variant="secondary" disabled={retrying} onClick={onRetry}>
-              {retrying ? 'Retrying…' : 'Retry failed syncs'}
-            </Button>
-          </div>
-        ) : null}
       </div>
     </CollapsibleCard>
   )

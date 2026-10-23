@@ -311,9 +311,16 @@ html:not([data-material-symbols="ready"]) .material-symbols-outlined {
 .dashboard-welcome { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 30%); align-items: center; gap: 1.5rem; }
 .dashboard-welcome__copy { min-width: 0; }
 .dashboard-welcome__photo { width: 100%; height: auto; aspect-ratio: 1.65; object-position: center 44%; border-radius: var(--radius-xl); }
-.medications-page-header { display: grid; grid-template-columns: minmax(0, 1fr) 150px auto; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
-.medications-header-photo { width: 100%; height: auto; aspect-ratio: 1.8; border-radius: var(--radius-xl); object-position: center 73%; }
-.medications-embedded-header { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+.care-timeline-intro { display: grid; grid-template-columns: minmax(0, 1fr) 210px; align-items: center; gap: 1.25rem; }
+.care-timeline-photo { position: relative; isolation: isolate; height: 130px; overflow: hidden; border-radius: var(--radius-xl); background: var(--surface-container); }
+.care-timeline-photo .context-photo { position: absolute; inset: 0; width: 100%; height: 100%; animation: none; transition: none; }
+.care-timeline-photo .context-photo:hover { transform: none; }
+.care-timeline-photo__family { object-position: center 42%; }
+.care-timeline-photo .care-timeline-photo__medicine { object-position: center 45%; animation: care-photo-crossfade 3s ease-in-out 7s both; }
+@keyframes care-photo-crossfade { from { opacity: 0; } to { opacity: 1; } }
+.medications-page-header { display: grid; grid-template-columns: minmax(0, 1fr) 180px auto; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+.medications-header-photo { width: 100%; height: auto; aspect-ratio: 1.5; border-radius: var(--radius-xl); object-position: center 45%; }
+.medications-embedded-header { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
 .medications-embedded-header > :last-child { justify-self: end; }
 .drug-scan-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(140px, 30%); align-items: center; gap: 1.25rem; }
 .drug-scan-intro__photo { width: 100%; height: auto; aspect-ratio: 1.55; border-radius: var(--radius-xl); object-position: center 20%; }
@@ -359,8 +366,10 @@ html:not([data-material-symbols="ready"]) .material-symbols-outlined {
   .dashboard-welcome__photo { aspect-ratio: 2.5; max-height: 150px; object-position: center 36%; }
   .medications-page-header { grid-template-columns: minmax(0, 1fr) auto; }
   .medications-page-header .medications-header-photo { grid-column: 1 / -1; grid-row: 2; max-height: 130px; }
-  .medications-embedded-header { grid-template-columns: minmax(0, 1fr) auto; gap: .75rem; }
-  .medications-embedded-header .medications-header-photo { aspect-ratio: 1.6; }
+  .medications-embedded-header { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .medications-embedded-header .medications-header-photo { aspect-ratio: 2.4; max-height: 150px; }
+  .care-timeline-intro { grid-template-columns: minmax(0, 1fr); gap: .875rem; }
+  .care-timeline-photo { height: 130px; }
   .drug-scan-intro { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .drug-scan-intro__photo { aspect-ratio: 2.4; max-height: 150px; }
   .pregnancy-stage-hero { grid-template-columns: minmax(0, 1fr); padding: 1.25rem; gap: 1.25rem; }
@@ -378,6 +387,7 @@ html:not([data-material-symbols="ready"]) .material-symbols-outlined {
 
 @media (prefers-reduced-motion: reduce) {
   .context-photo { animation: none !important; transition: none !important; }
+  .care-timeline-photo__medicine { opacity: 0; }
   .auth-hero__photo { transition: none !important; }
   .pregnancy-stage-hero__art { transition: none !important; }
   .context-photo:hover, .pregnancy-stage-hero__art:hover { transform: none !important; }

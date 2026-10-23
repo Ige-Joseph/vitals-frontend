@@ -72,13 +72,9 @@ export function MedicationsPage({ embedded }: { embedded?: boolean } = {}) {
     }
   }
 
-  const handleAddSuccess = (calendarSynced?: boolean) => {
+  const handleAddSuccess = () => {
     setAdding(false)
-    setSuccess(
-      calendarSynced
-        ? 'Medication plan created and synced to Google Calendar.'
-        : 'Medication plan created successfully.'
-    )
+    setSuccess('Medication plan created successfully.')
     load()
     const t = setTimeout(() => setSuccess(''), 5000)
     return () => clearTimeout(t)
@@ -97,11 +93,11 @@ export function MedicationsPage({ embedded }: { embedded?: boolean } = {}) {
             <p style={{ color: 'var(--on-surface-variant)', fontSize: '0.875rem', marginTop: '0.2rem' }}>Track your doses and stay consistent.</p>
           </div>
           <ContextPhoto
-            src="/images/contextual/medication-context.webp"
-            srcSet="/images/contextual/medication-context-480.webp 320w, /images/contextual/medication-context.webp 683w"
-            sizes="(max-width: 640px) calc(100vw - 2rem), 150px"
-            width={683}
-            height={1024}
+            src="/images/contextual/medication-bottle-960.webp"
+            srcSet="/images/contextual/medication-bottle-480.webp 480w, /images/contextual/medication-bottle-960.webp 960w"
+            sizes="(max-width: 640px) calc(100vw - 2rem), 180px"
+            width={960}
+            height={864}
             alt=""
             className="medications-header-photo"
           />
@@ -112,11 +108,11 @@ export function MedicationsPage({ embedded }: { embedded?: boolean } = {}) {
       {embedded && (
         <div className="medications-embedded-header">
           <ContextPhoto
-            src="/images/contextual/medication-context.webp"
-            srcSet="/images/contextual/medication-context-480.webp 320w, /images/contextual/medication-context.webp 683w"
-            sizes="(max-width: 640px) calc(100vw - 2rem), 260px"
-            width={683}
-            height={1024}
+            src="/images/contextual/medication-bottle-960.webp"
+            srcSet="/images/contextual/medication-bottle-480.webp 480w, /images/contextual/medication-bottle-960.webp 960w"
+            sizes="(max-width: 640px) calc(100vw - 2rem), 280px"
+            width={960}
+            height={864}
             alt=""
             className="medications-header-photo"
           />

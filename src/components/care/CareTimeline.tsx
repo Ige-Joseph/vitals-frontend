@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { api, ApiError } from '@/lib/api'
 import { Button, Card, EmptyState, Skeleton, StatusBanner, Badge } from '@/components/ui'
+import { ContextPhoto } from '@/components/ui/ContextPhoto'
 
 type CareEventStatus = 'PENDING' | 'DONE' | 'SKIPPED' | 'MISSED'
 
@@ -282,7 +283,8 @@ if (loading) {
 
 return (
   <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-    <div>
+    <div className="care-timeline-intro">
+      <div>
       <h2
         style={{
           fontFamily: 'var(--font-headline)',
@@ -302,6 +304,27 @@ return (
       >
         Upcoming medication doses, pregnancy visits, scans, and vaccinations.
       </p>
+      </div>
+      <div className="care-timeline-photo" aria-hidden="true">
+        <ContextPhoto
+          src="/images/contextual/family-outdoors.webp"
+          srcSet="/images/contextual/family-outdoors-480.webp 480w, /images/contextual/family-outdoors.webp 1024w"
+          sizes="(max-width: 640px) calc(100vw - 2rem), 210px"
+          width={1024}
+          height={683}
+          alt=""
+          className="care-timeline-photo__family"
+        />
+        <ContextPhoto
+          src="/images/contextual/medication-bottle-960.webp"
+          srcSet="/images/contextual/medication-bottle-480.webp 480w, /images/contextual/medication-bottle-960.webp 960w"
+          sizes="(max-width: 640px) calc(100vw - 2rem), 210px"
+          width={960}
+          height={864}
+          alt=""
+          className="care-timeline-photo__medicine"
+        />
+      </div>
     </div>
 
     {error && <StatusBanner type="error" message={error} />}
