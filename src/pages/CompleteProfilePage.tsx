@@ -1,3 +1,4 @@
+import { Icon } from '@/components/ui/Icon'
 import React, { useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/store/auth.store'
@@ -111,9 +112,7 @@ export function CompleteProfilePage() {
               marginBottom: '1.5rem',
             }}
           >
-            <span className="material-symbols-outlined icon-sm" style={{ color: 'var(--primary)' }}>
-              verified
-            </span>
+            <Icon name="verified" className="material-symbols-outlined icon-sm" style={{ color: 'var(--primary)' }} />
             <div style={{ minWidth: 0 }}>
               <p style={{ fontSize: '0.75rem', color: 'var(--on-surface-variant)' }}>
                 Signed in with Google

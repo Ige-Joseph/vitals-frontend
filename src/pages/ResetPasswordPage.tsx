@@ -1,3 +1,4 @@
+import { Icon } from '@/components/ui/Icon'
 import React, { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Button, Input, PasswordVisibilityIcon, StatusBanner } from '@/components/ui'
@@ -110,9 +111,7 @@ export function ResetPasswordPage() {
               <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                 {pwRequirements.map(r => (
                   <span key={r.text} style={{ fontSize: '0.75rem', color: r.test(password) ? '#16a34a' : 'var(--outline)', display: 'flex', alignItems: 'center', gap: '0.2rem' }}>
-                    <span className="material-symbols-outlined icon-filled" style={{ fontSize: 12 }}>
-                      {r.test(password) ? 'check_circle' : 'radio_button_unchecked'}
-                    </span>
+                    <Icon name={r.test(password) ? 'check_circle' : 'radio_button_unchecked'} className="material-symbols-outlined icon-filled" style={{ fontSize: 12 }} />
                     {r.text}
                   </span>
                 ))}

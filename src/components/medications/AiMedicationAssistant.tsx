@@ -1,3 +1,4 @@
+import { Icon } from '@/components/ui/Icon'
 import { useEffect, useRef, useState } from 'react'
 
 import { api, ApiError } from '@/lib/api'
@@ -299,9 +300,7 @@ const startWaveform = (stream: MediaStream) => {
             flexShrink: 0,
           }}
         >
-          <span className="material-symbols-outlined" style={{ color: 'var(--primary)', fontSize: 20 }}>
-            auto_awesome
-          </span>
+          <Icon name="auto_awesome" className="material-symbols-outlined" style={{ color: 'var(--primary)', fontSize: 20 }} />
         </div>
 
         <div style={{ flex: 1 }}>

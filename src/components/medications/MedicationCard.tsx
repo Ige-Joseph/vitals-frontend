@@ -1,3 +1,4 @@
+import { Icon } from '@/components/ui/Icon'
 import { Badge } from '@/components/ui'
 import { Medication, FREQ_LABELS } from './medication.types'
 
@@ -44,12 +45,8 @@ export function MedicationCard({ med, onDeactivate, busy = false, disabled = fal
               justifyContent: 'center',
             }}
           >
-            <span
-              className="material-symbols-outlined"
-              style={{ color: 'var(--primary)', fontSize: 20 }}
-            >
-              pill
-            </span>
+            <Icon name="pill" className="material-symbols-outlined"
+              style={{ color: 'var(--primary)', fontSize: 20 }} />
           </div>
 
           <div>

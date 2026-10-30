@@ -1,3 +1,4 @@
+import { Icon } from '@/components/ui/Icon'
 import React, { useEffect, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuthStore } from '@/store/auth.store'
@@ -97,9 +98,7 @@ function PersonSwitcher({
               fontSize: '0.85rem', whiteSpace: 'nowrap', cursor: 'pointer',
             }}
           >
-            <span className="material-symbols-outlined" style={{ fontSize: 18 }}>
-              {RELATIONSHIP_ICON[person.relationship]}
-            </span>
+            <Icon name={RELATIONSHIP_ICON[person.relationship]} className="material-symbols-outlined" style={{ fontSize: 18 }} />
             {person.displayName}
             {person.upcomingTasks > 0 && <span aria-label={`${person.upcomingTasks} upcoming care activities`}>
               {person.upcomingTasks}
@@ -165,7 +164,7 @@ return (
     opacity: event.status === 'DONE' ? 0.7 : 1,
   }}>
       <div style={{ width: 44, height: 44, borderRadius: 'var(--radius-lg)', background: `${cfg.bg}`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-        <span className="material-symbols-outlined" style={{ color: cfg.color, fontSize: 22 }}>{icon}</span>
+        <Icon name={icon} className="material-symbols-outlined" style={{ color: cfg.color, fontSize: 22 }} />
       </div>
       <div style={{ flex: 1, minWidth: 0 }}>
         <p style={{ fontFamily: 'var(--font-headline)', fontWeight: 700, fontSize: '0.9375rem', color: 'var(--on-surface)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{event.title}</p>
@@ -177,13 +176,13 @@ return (
             width: 36, height: 36, borderRadius: '50%', border: 'none', cursor: 'pointer',
             background: '#dcfce7', color: '#16a34a', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.15s', opacity: acting ? 0.6 : 1, pointerEvents: acting ? 'none' : 'auto',
           }}>
-            <span className="material-symbols-outlined icon-sm">{acting ? 'hourglass_top' : 'check'}</span>
+            <Icon name={acting ? 'hourglass_top' : 'check'} className="material-symbols-outlined icon-sm" />
           </button>
           <button aria-label={`Skip ${event.title}`} aria-busy={acting} onClick={() => void handle('SKIPPED')} disabled={acting} style={{
             width: 36, height: 36, borderRadius: '50%', border: 'none', cursor: 'pointer',
             background: 'var(--surface-container-high)', color: 'var(--on-surface-variant)', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.15s', opacity: acting ? 0.6 : 1, pointerEvents: acting ? 'none' : 'auto',
           }}>
-            <span className="material-symbols-outlined icon-sm">{acting ? 'hourglass_top' : 'close'}</span>
+            <Icon name={acting ? 'hourglass_top' : 'close'} className="material-symbols-outlined icon-sm" />
           </button>
         </div>
       ) : (
@@ -206,7 +205,7 @@ function QuickAction({ icon, label, color, bg, to }: { icon: string; label: stri
       onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.transform = ''; (e.currentTarget as HTMLButtonElement).style.boxShadow = 'var(--shadow-sm)' }}
     >
       <div style={{ width: 44, height: 44, borderRadius: '50%', background: bg, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <span className="material-symbols-outlined" style={{ color, fontSize: 22 }}>{icon}</span>
+        <Icon name={icon} className="material-symbols-outlined" style={{ color, fontSize: 22 }} />
       </div>
       <span style={{ fontSize: '0.6875rem', fontWeight: 700, color: 'var(--on-surface-variant)', textAlign: 'center', lineHeight: 1.3, fontFamily: 'var(--font-headline)' }}>{label}</span>
     </button>
@@ -244,7 +243,7 @@ export function DashboardPage() {
     }, { replace: true })
   }
 
-  
+
   const load = async (silent = false, personId = selectedPersonId) => {
     if (!silent) setLoading(true)
     setError('')
@@ -324,7 +323,7 @@ export function DashboardPage() {
         <h1 style={{ fontFamily: 'var(--font-headline)', fontWeight: 800, fontSize: 'clamp(1.5rem, 4vw, 2rem)', color: 'var(--on-surface)', lineHeight: 1.2 }}>
           {data && !data.subject.isSelf
             ? <><span style={{ color: 'var(--primary)' }}>{data.subject.displayName}</span>'s care</>
-            : <>{GREETING()}, <span style={{ color: 'var(--primary)' }}>{displayName}</span> 👋</>}
+            : <>{GREETING()}, <span style={{ color: 'var(--primary)' }}>{displayName}</span></>}
         </h1>
         {pendingCount > 0 && (
           <p style={{ color: 'var(--on-surface-variant)', fontSize: '0.9375rem', marginTop: '0.375rem' }}>
@@ -338,47 +337,12 @@ export function DashboardPage() {
         )}
         {!user?.emailVerified && (
           <div style={{ marginTop: '0.875rem', padding: '0.75rem 1rem', background: 'var(--tertiary-fixed)', borderRadius: 'var(--radius-lg)', display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
-            <span className="material-symbols-outlined icon-sm" style={{ color: 'var(--tertiary)' }}>mail</span>
+            <Icon name="mail" className="material-symbols-outlined icon-sm" style={{ color: 'var(--tertiary)' }} />
             <span style={{ fontSize: '0.875rem', color: 'var(--tertiary)', fontWeight: 500 }}>Please verify your email to enable all features.</span>
           </div>
         )}
         </div>
-        <ContextPhoto
-          src="/images/contextual/family-home.webp"
-          srcSet="/images/contextual/family-home-480.webp 320w, /images/contextual/family-home.webp 683w"
-          sizes="(max-width: 640px) calc(100vw - 2rem), 300px"
-          width={683}
-          height={1024}
-          alt=""
-          className="dashboard-welcome__photo"
-        />
-      </div>
 
-      {/* Quick actions */}
-      <div className="animate-fade-up delay-100" style={{ marginBottom: '2rem' }}>
-        <p style={{ fontFamily: 'var(--font-headline)', fontWeight: 700, fontSize: '0.8125rem', color: 'var(--on-surface-variant)', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.875rem' }}>Quick actions</p>
-        <div style={{ display: 'flex', gap: '0.75rem' }}>
-          <QuickAction icon="pill" label="Add Med" color="var(--primary)" bg="var(--primary-fixed)" to="/care" />
-          <QuickAction icon="pregnant_woman" label="Pregnancy" color="var(--secondary)" bg="var(--secondary-fixed)" to="/mother-baby" />
-          <QuickAction icon="mood" label="Log Mood" color="var(--tertiary)" bg="var(--tertiary-fixed)" to="/mother-baby?tab=mood" />
-          <QuickAction icon="biotech" label="Symptom AI" color="#7c3aed" bg="#ede9fe" to="/care?tab=symptoms" />
-        </div>
-        <Link to="/family" className="dashboard-family-card">
-          <ContextPhoto
-            src="/images/contextual/family-outdoors.webp"
-            srcSet="/images/contextual/family-outdoors-480.webp 480w, /images/contextual/family-outdoors.webp 1024w"
-            sizes="(max-width: 640px) 88px, 128px"
-            width={1024}
-            height={683}
-            alt=""
-            className="dashboard-family-card__photo"
-          />
-          <div className="dashboard-family-card__copy">
-            <div className="dashboard-family-card__heading"><h2>Family care</h2><PremiumBadge /></div>
-            <p>Premium adds room for managed records and connected adults. Your existing records stay available.</p>
-          </div>
-          <span className="dashboard-family-card__action">Open family care <span aria-hidden="true">&rarr;</span></span>
-        </Link>
       </div>
 
       {/* Today's care */}
@@ -445,6 +409,18 @@ export function DashboardPage() {
 
         </div>
 
+      {/* Quick actions */}
+      <div className="animate-fade-up delay-100" style={{ marginBottom: '2rem' }}>
+        <p style={{ fontFamily: 'var(--font-headline)', fontWeight: 700, fontSize: '0.8125rem', color: 'var(--on-surface-variant)', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.875rem' }}>Quick actions</p>
+        <div style={{ display: 'flex', gap: '0.75rem' }}>
+          <QuickAction icon="pill" label="Medicine" color="var(--primary)" bg="var(--primary-fixed)" to="/care" />
+          <QuickAction icon="pregnant_woman" label="Pregnancy" color="var(--primary)" bg="var(--primary-fixed)" to="/mother-baby" />
+          <QuickAction icon="mood" label="Log mood" color="var(--primary)" bg="var(--primary-fixed)" to="/mother-baby?tab=mood" />
+          <QuickAction icon="psychology" label="Symptoms" color="var(--primary)" bg="var(--primary-fixed)" to="/care?tab=symptoms" />
+        </div>
+        <Link to="/family" className="dashboard-family-card"><span className="dashboard-family-symbol"><Icon name="group" size={24} /></span><div className="dashboard-family-card__copy"><h2>Family care</h2><p>Your people and shared records, kept together.</p></div><Icon name="chevron_right" size={20} /></Link>
+      </div>
+
       {/* Upcoming */}
       {(data?.upcomingReminders ?? []).length > 0 && (
         <div className="animate-fade-up delay-300" style={{ marginBottom: '2rem' }}>
@@ -470,7 +446,7 @@ export function DashboardPage() {
                   }}
                 >
                   <div style={{ width: 36, height: 36, borderRadius: 'var(--radius-md)', background: 'var(--primary-fixed)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '0.625rem' }}>
-                    <span className="material-symbols-outlined icon-sm" style={{ color: 'var(--primary)' }}>{icon}</span>
+                    <Icon name={icon} className="material-symbols-outlined icon-sm" style={{ color: 'var(--primary)' }} />
                   </div>
                   <p style={{ fontFamily: 'var(--font-headline)', fontWeight: 700, fontSize: '0.8125rem', color: 'var(--on-surface)', lineHeight: 1.3, marginBottom: '0.25rem' }}>{event.title}</p>
                   <p style={{ fontSize: '0.75rem', color: 'var(--on-surface-variant)' }}>

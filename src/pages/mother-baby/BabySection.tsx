@@ -1,3 +1,4 @@
+import { Icon } from '@/components/ui/Icon'
 import { createPortal } from 'react-dom'
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { Badge, Button, Card, EmptyState, Input, Skeleton, StatusBanner } from '@/components/ui'
@@ -132,7 +133,7 @@ function BabyTimeline({ plan, onReset }: { plan: BabyPlan; onReset: () => void }
                   border: '2px solid var(--outline-variant)', display: 'flex', alignItems: 'center',
                   justifyContent: 'center', zIndex: 1, flexShrink: 0,
                 }}>
-                  <span className="material-symbols-outlined icon-sm" aria-hidden="true" style={{ color: isPast ? 'var(--outline)' : 'var(--primary)' }}>vaccines</span>
+                  <Icon name="vaccines" className="material-symbols-outlined icon-sm" aria-hidden="true" style={{ color: isPast ? 'var(--outline)' : 'var(--primary)' }} />
                 </div>
                 <div style={{ flex: 1, padding: '0.875rem', background: 'var(--surface-container-low)', borderRadius: 'var(--radius-lg)' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.75rem', alignItems: 'flex-start' }}>

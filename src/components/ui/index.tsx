@@ -1,3 +1,4 @@
+import { Icon } from '@/components/ui/Icon'
 import React from 'react'
 
 // ─── Spinner ────────────────────────────────────────────────
@@ -36,13 +37,13 @@ export const Button = ({
   const base: React.CSSProperties = {
     display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
     gap: '0.5rem', border: 'none', cursor: disabled || loading ? 'not-allowed' : 'pointer',
-    fontFamily: 'var(--font-headline)', fontWeight: 600, whiteSpace: 'nowrap',
-    transition: 'all 0.15s ease', outline: 'none', position: 'relative',
-    ...(size === 'sm' && { padding: '0.375rem 0.875rem', fontSize: '0.8125rem', borderRadius: 'var(--radius-full)' }),
-    ...(size === 'md' && { padding: '0.6875rem 1.25rem', fontSize: '0.9375rem', borderRadius: 'var(--radius-full)' }),
-    ...(size === 'lg' && { padding: '0.875rem 1.75rem', fontSize: '1rem', borderRadius: 'var(--radius-full)' }),
-    ...(variant === 'primary' && { background: 'var(--gradient-primary)', color: 'var(--on-primary)', boxShadow: '0 4px 12px rgba(0,91,191,0.25)' }),
-    ...(variant === 'secondary' && { background: 'var(--primary-fixed)', color: 'var(--on-primary-fixed-variant)' }),
+    fontFamily: 'var(--font-body)', fontWeight: 500, whiteSpace: 'nowrap',
+    transition: 'background 160ms ease, opacity 160ms ease, transform 160ms ease', position: 'relative',
+    ...(size === 'sm' && { padding: '0.375rem 0.875rem', fontSize: '0.8125rem', borderRadius: 'var(--radius-md)' }),
+    ...(size === 'md' && { padding: '0.6875rem 1.25rem', fontSize: '0.9375rem', borderRadius: 'var(--radius-md)' }),
+    ...(size === 'lg' && { padding: '0.875rem 1.75rem', fontSize: '1rem', borderRadius: 'var(--radius-md)' }),
+    ...(variant === 'primary' && { background: 'var(--gradient-primary)', color: 'var(--on-primary)', boxShadow: '0 3px 10px rgba(0,91,191,0.10)' }),
+    ...(variant === 'secondary' && { background: 'var(--surface-container-lowest)', color: 'var(--on-surface)', border: '1px solid var(--outline-variant)' }),
     ...(variant === 'ghost' && { background: 'transparent', color: 'var(--primary)' }),
     ...(variant === 'outline' && { background: 'transparent', color: 'var(--primary)', border: '1.5px solid var(--primary)' }),
     ...(variant === 'danger' && { background: 'var(--error-container)', color: 'var(--on-error-container)' }),
@@ -51,7 +52,7 @@ export const Button = ({
   }
   return (
     <button style={base} disabled={disabled || loading} {...props}>
-      {loading ? <Spinner size={16} /> : icon ? <span className="material-symbols-outlined icon-sm">{icon}</span> : null}
+      {loading ? <Spinner size={16} /> : icon ? <Icon name={icon} className="material-symbols-outlined icon-sm" /> : null}
       {children}
     </button>
   )
@@ -65,22 +66,26 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   rightElement?: React.ReactNode
 }
 
-export const Input = ({ label, error, icon, rightElement, style, ...props }: InputProps) => (
+export const Input = ({ label, error, icon, rightElement, style, id, ...props }: InputProps) => {
+  const generatedId = React.useId()
+  const inputId = id ?? generatedId
+  return (
   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.375rem' }}>
     {label && (
-      <label style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--on-surface-variant)', fontFamily: 'var(--font-headline)' }}>
+      <label htmlFor={inputId} style={{ fontSize: '0.875rem', fontWeight: 500, color: 'var(--on-surface-variant)', fontFamily: 'var(--font-body)' }}>
         {label}
       </label>
     )}
     <div style={{ position: 'relative' }}>
       {icon && (
-        <span className="material-symbols-outlined icon-sm" style={{
+        <Icon name={icon} className="material-symbols-outlined icon-sm" style={{
           position: 'absolute', left: '0.875rem', top: '50%', transform: 'translateY(-50%)',
           color: 'var(--outline)', pointerEvents: 'none'
-        }}>{icon}</span>
+        }} />
       )}
       <input
         className="input-base"
+        id={inputId}
         style={{ paddingLeft: icon ? '2.5rem' : undefined, paddingRight: rightElement ? '3rem' : undefined, ...style }}
         {...props}
       />
@@ -92,7 +97,8 @@ export const Input = ({ label, error, icon, rightElement, style, ...props }: Inp
     </div>
     {error && <p style={{ fontSize: '0.8125rem', color: 'var(--error)', marginTop: '0.125rem' }}>{error}</p>}
   </div>
-)
+  )
+}
 
 // ─── Badge ───────────────────────────────────────────────────
 type BadgeVariant = 'primary' | 'success' | 'warning' | 'error' | 'neutral' | 'info'
@@ -109,7 +115,7 @@ export const Badge = ({ variant = 'neutral', children }: { variant?: BadgeVarian
   return (
     <span style={{
       display: 'inline-flex', alignItems: 'center', gap: '0.25rem',
-      padding: '0.1875rem 0.625rem', borderRadius: 'var(--radius-full)',
+      padding: '0.1875rem 0.625rem', borderRadius: 'var(--radius-md)',
       fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase',
       fontFamily: 'var(--font-headline)', background: c.bg, color: c.color,
     }}>{children}</span>
@@ -160,7 +166,7 @@ export const EmptyState = ({ icon, title, description, action }: {
 }) => (
   <div style={{ textAlign: 'center', padding: '3rem 1.5rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
     <div style={{ width: 64, height: 64, borderRadius: '50%', background: 'var(--primary-fixed)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <span className="material-symbols-outlined icon-lg" style={{ color: 'var(--primary)' }}>{icon}</span>
+      <Icon name={icon} className="material-symbols-outlined icon-lg" style={{ color: 'var(--primary)' }} />
     </div>
     <div>
       <p style={{ fontFamily: 'var(--font-headline)', fontWeight: 700, fontSize: '1.0625rem', color: 'var(--on-surface)' }}>{title}</p>
@@ -185,7 +191,7 @@ export const StatusBanner = ({ type, message }: { type: 'success' | 'error' | 'i
   }[type]
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem', padding: '0.75rem 1rem', borderRadius: 'var(--radius-lg)', background: config.bg, color: config.color }}>
-      <span className="material-symbols-outlined icon-sm icon-filled">{config.icon}</span>
+      <Icon name={config.icon} className="material-symbols-outlined icon-sm icon-filled" />
       <span style={{ fontSize: '0.875rem', fontWeight: 500 }}>{message}</span>
     </div>
   )

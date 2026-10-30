@@ -1,3 +1,4 @@
+import { Icon } from '@/components/ui/Icon'
 import { useEffect, useRef, useState } from 'react'
 import { api, ApiError } from '@/lib/api'
 import { Button, StatusBanner } from '@/components/ui'
@@ -213,7 +214,7 @@ export function PersonProfile({
           fontWeight: 600, fontSize: '0.85rem',
         }}
       >
-        <span className="material-symbols-outlined" style={{ fontSize: 20 }}>arrow_back</span>
+        <Icon name="arrow_back" className="material-symbols-outlined" style={{ fontSize: 20 }} />
         Family
       </button>
 

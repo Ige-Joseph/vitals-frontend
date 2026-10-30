@@ -1,3 +1,4 @@
+import { Icon } from '@/components/ui/Icon'
 import { useEffect, useRef, useState } from 'react'
 import ReactDOM from 'react-dom'
 
@@ -227,7 +228,7 @@ export function AddAppointmentModal({
                 flexShrink: 0,
               }}
             >
-              <span className="material-symbols-outlined icon-sm">close</span>
+              <Icon name="close" className="material-symbols-outlined icon-sm" />
             </button>
           </div>
         </div>

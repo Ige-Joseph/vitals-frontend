@@ -1,3 +1,4 @@
+import { Icon } from '@/components/ui/Icon'
 import { useState } from 'react'
 
 import { Button } from '@/components/ui'
@@ -92,13 +93,9 @@ export function AppointmentCard({
       </div>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-        <span
-          className="material-symbols-outlined"
+        <Icon name="event" className="material-symbols-outlined"
           aria-hidden
-          style={{ fontSize: 18, color: 'var(--primary)' }}
-        >
-          event
-        </span>
+          style={{ fontSize: 18, color: 'var(--primary)' }} />
         <span style={{ fontSize: '0.875rem', color: 'var(--on-surface)', fontWeight: 600 }}>
           {formatWhen(appointment.startsAt)}
         </span>

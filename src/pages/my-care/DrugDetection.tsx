@@ -1,3 +1,4 @@
+import { Icon } from '@/components/ui/Icon'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Button, Card, EmptyState, Skeleton, StatusBanner } from '@/components/ui'
 import { ContextPhoto } from '@/components/ui/ContextPhoto'
@@ -90,7 +91,7 @@ function DrugHistory() {
               style={{ width: '100%', display: 'flex', alignItems: 'center', gap: '0.875rem', padding: '1rem 1.125rem', background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left' }}
             >
               <div style={{ width: 36, height: 36, borderRadius: 'var(--radius-md)', background: 'var(--surface-container)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                <span className="material-symbols-outlined icon-sm" style={{ color: 'var(--primary)' }} aria-hidden="true">biotech</span>
+                <Icon name="biotech" className="material-symbols-outlined icon-sm" style={{ color: 'var(--primary)' }} aria-hidden="true" />
               </div>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <p style={{ fontFamily: 'var(--font-headline)', fontWeight: 700, fontSize: '0.9375rem', color: 'var(--on-surface)', marginBottom: '0.25rem' }}>{drugName}</p>
@@ -110,9 +111,7 @@ function DrugHistory() {
                   </span>
                 </div>
               </div>
-              <span className="material-symbols-outlined icon-sm" aria-hidden="true" style={{ color: 'var(--outline)', flexShrink: 0, transition: 'transform 0.2s', transform: isExpanded ? 'rotate(180deg)' : 'none' }}>
-                expand_more
-              </span>
+              <Icon name="expand_more" className="material-symbols-outlined icon-sm" aria-hidden="true" style={{ color: 'var(--outline)', flexShrink: 0, transition: 'transform 0.2s', transform: isExpanded ? 'rotate(180deg)' : 'none' }} />
             </button>
 
             {isExpanded && result && !isFallback ? (
@@ -298,7 +297,7 @@ export function DrugDetection() {
                   <img src={preview} alt="Selected medication" style={{ maxHeight: 160, maxWidth: '100%', objectFit: 'contain', borderRadius: 'var(--radius-lg)' }} />
                 ) : (
                   <>
-                    <span className="material-symbols-outlined icon-xl" style={{ color: 'var(--outline)', marginBottom: '0.5rem' }} aria-hidden="true">add_photo_alternate</span>
+                    <Icon name="add_photo_alternate" className="material-symbols-outlined icon-xl" style={{ color: 'var(--outline)', marginBottom: '0.5rem' }} aria-hidden="true" />
                     <span style={{ display: 'block', fontFamily: 'var(--font-headline)', fontWeight: 600, color: 'var(--on-surface)', fontSize: '0.9375rem' }}>Tap to upload image</span>
                     <span style={{ display: 'block', fontSize: '0.8125rem', color: 'var(--outline)', marginTop: '0.25rem' }}>JPEG, PNG or WebP · max 5MB</span>
                   </>
@@ -326,7 +325,7 @@ export function DrugDetection() {
           {loading ? (
             <Card style={{ padding: '1.5rem', textAlign: 'center' }}>
               <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--primary-fixed)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 0.875rem' }}>
-                <span className="material-symbols-outlined animate-pulse" style={{ color: 'var(--primary)' }} aria-hidden="true">biotech</span>
+                <Icon name="biotech" className="material-symbols-outlined animate-pulse" style={{ color: 'var(--primary)' }} aria-hidden="true" />
               </div>
               <p style={{ fontFamily: 'var(--font-headline)', fontWeight: 700 }}>Analysing image…</p>
               <p style={{ fontSize: '0.875rem', color: 'var(--on-surface-variant)', marginTop: '0.25rem' }}>Our AI is reading the medication details.</p>

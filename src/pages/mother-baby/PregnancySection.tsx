@@ -1,3 +1,4 @@
+import { Icon } from '@/components/ui/Icon'
 import { useState, type FormEvent } from 'react'
 import { Badge, Button, Card, Input, StatusBanner } from '@/components/ui'
 import { ContextPhoto } from '@/components/ui/ContextPhoto'
@@ -60,7 +61,7 @@ export function PregnancySetupForm({ onSuccess }: { onSuccess: (timeline: Pregna
       </div>
 
       <div style={{ padding: '0.75rem 1rem', background: 'var(--primary-fixed)', borderRadius: 'var(--radius-lg)', marginBottom: '1.5rem', display: 'flex', gap: '0.625rem', alignItems: 'flex-start' }}>
-        <span className="material-symbols-outlined icon-sm" aria-hidden="true" style={{ color: 'var(--primary)', marginTop: 2, flexShrink: 0 }}>notifications_active</span>
+        <Icon name="notifications_active" className="material-symbols-outlined icon-sm" aria-hidden="true" style={{ color: 'var(--primary)', marginTop: 2, flexShrink: 0 }} />
         <p style={{ fontSize: '0.8125rem', color: 'var(--on-primary-fixed-variant)', lineHeight: 1.55 }}>
           We&apos;ll ask to enable push notifications so you receive timely ANC appointment reminders.
         </p>
@@ -221,7 +222,7 @@ export function PregnancyTimelineView({ timeline, onReset }: { timeline: Pregnan
             {upcomingANCVisits.slice(0, 3).map(visit => (
               <div key={visit.id} style={{ display: 'flex', alignItems: 'center', gap: '0.875rem', padding: '0.75rem', background: 'var(--surface-container-low)', borderRadius: 'var(--radius-lg)' }}>
                 <div style={{ width: 36, height: 36, borderRadius: 'var(--radius-md)', background: 'var(--secondary-fixed)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <span className="material-symbols-outlined icon-sm" aria-hidden="true" style={{ color: 'var(--secondary)' }}>pregnant_woman</span>
+                  <Icon name="pregnant_woman" className="material-symbols-outlined icon-sm" aria-hidden="true" style={{ color: 'var(--secondary)' }} />
                 </div>
                 <div style={{ flex: 1 }}>
                   <p style={{ fontFamily: 'var(--font-headline)', fontWeight: 600, fontSize: '0.875rem' }}>{visit.title}</p>

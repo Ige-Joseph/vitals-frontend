@@ -1,9 +1,11 @@
+import { Brand } from '@/components/Brand'
+import { Icon } from '@/components/ui/Icon'
 import React, { useState } from 'react'
 import { NavLink, useLocation, Outlet } from 'react-router-dom'
 import { useAuthStore } from '@/store/auth.store'
 
 const NAV_ITEMS = [
-  { to: '/dashboard',    icon: 'dashboard',         label: 'Dashboard'     },
+  { to: '/dashboard',    icon: 'dashboard',         label: 'Today'     },
   { to: '/care',         icon: 'medical_services',  label: 'My Care'       },
   { to: '/mother-baby',  icon: 'child_care',        label: 'Mother & Baby' },
   { to: '/articles',     icon: 'library_books',     label: 'Articles'      },
@@ -30,8 +32,8 @@ function NavItem({ to, icon, label, collapsed, onClick }: {
           onMouseEnter={e => { if (!e.currentTarget.style.background.includes('primary-fixed')) (e.currentTarget as HTMLDivElement).style.background = 'var(--surface-container)' }}
           onMouseLeave={e => { if (!e.currentTarget.style.background.includes('primary-fixed')) (e.currentTarget as HTMLDivElement).style.background = 'transparent' }}
         >
-          <span className={`material-symbols-outlined ${isActive ? 'icon-filled' : ''}`}
-            style={{ fontSize: 22 }}>{icon}</span>
+          <Icon name={icon} className={`material-symbols-outlined ${isActive ? 'icon-filled' : ''}`}
+            style={{ fontSize: 22 }} />
           {!collapsed && <span>{label}</span>}
         </div>
       )}
@@ -59,31 +61,7 @@ export function AppShell() {
         gap: '0.25rem', overflowY: 'auto',
       }} className="sidebar-desktop">
         {/* Logo */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem', padding: '0 0.5rem', marginBottom: '1.75rem' }}>
-          <div
-            style={{
-              width: 36,
-              height: 36,
-              borderRadius: 'var(--radius-lg)',
-              overflow: 'hidden',
-              flexShrink: 0,
-            }}
-          >
-            <img
-              src="/icons/icon-192x192.png"
-              alt="Vitals logo"
-              style={{
-                width: '100%',
-                height: '100%',
-                objectFit: 'contain',
-              }}
-            />
-          </div>
-          <div>
-            <h1 style={{ fontFamily: 'var(--font-headline)', fontWeight: 800, fontSize: '1.1rem', color: 'var(--primary)', letterSpacing: '-0.02em' }}>Vitals</h1>
-            <p style={{ fontSize: '0.6rem', color: 'var(--outline)', letterSpacing: '0.08em', textTransform: 'uppercase', fontWeight: 600 }}>Health Companion</p>
-          </div>
-        </div>
+        <div className="sidebar-brand"><Brand compact /><p>Everyday care, kept together.</p></div>
 
         {/* User chip */}
         <div style={{
@@ -125,7 +103,7 @@ export function AppShell() {
           onMouseEnter={e => (e.currentTarget.style.background = 'var(--error-container)')}
           onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
         >
-          <span className="material-symbols-outlined" style={{ fontSize: 22 }}>logout</span>
+          <Icon name="logout" className="material-symbols-outlined" style={{ fontSize: 22 }} />
           <span>Sign out</span>
         </button>
       </aside>
@@ -140,32 +118,9 @@ export function AppShell() {
           borderBottom: '1px solid var(--outline-variant)',
           padding: '0 1rem', height: 56, display: 'flex', alignItems: 'center', justifyContent: 'space-between',
         }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <div
-              style={{
-                width: 28,
-                height: 28,
-                borderRadius: 8,
-                overflow: 'hidden',
-                flexShrink: 0,
-              }}
-            >
-              <img
-                src="/icons/icon-192x192.png"
-                alt="Vitals logo"
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'contain',
-                }}
-              />
-            </div>
-            <span style={{ fontFamily: 'var(--font-headline)', fontWeight: 800, fontSize: '1rem', color: 'var(--primary)' }}>Vitals</span>
-          </div>
+          <Brand compact />
           <div style={{ display: 'flex', alignItems: 'center', gap: 0 }}>
-            <button style={{ padding: '0.5rem', background: 'none', border: 'none', cursor: 'pointer', color: 'var(--on-surface-variant)', borderRadius: 'var(--radius-md)' }}>
-              <span className="material-symbols-outlined">notifications</span>
-            </button>
+
             <div style={{
               width: 28, height: 28, borderRadius: '50%', background: 'var(--gradient-primary)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -181,13 +136,13 @@ export function AppShell() {
           flex: 1, overflowY: 'auto', overflowX: 'hidden',
           paddingBottom: 'var(--nav-height-mobile)',
         }} className="main-content">
-          <Outlet />
+          <div className="app-route-stage" key={location.pathname}><Outlet /></div>
         </main>
 
         {/* Bottom nav (mobile) */}
         <nav className="bottom-nav" style={{
           position: 'fixed', bottom: 0, left: 0, right: 0,
-          background: 'rgba(247,249,255,0.95)', backdropFilter: 'blur(20px)',
+          background: 'var(--surface-container-lowest)',
           borderTop: '1px solid var(--outline-variant)',
           display: 'flex', alignItems: 'center', justifyContent: 'space-around',
           height: 'var(--nav-height-mobile)', padding: '0.25rem 0.5rem 0.75rem',
@@ -203,11 +158,11 @@ export function AppShell() {
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     transition: 'background 0.2s',
                   }}>
-                    <span className={`material-symbols-outlined ${isActive ? 'icon-filled' : ''}`}
-                      style={{ fontSize: 22, color: isActive ? 'var(--primary)' : 'var(--on-surface-variant)' }}>{icon}</span>
+                    <Icon name={icon} className={`material-symbols-outlined ${isActive ? 'icon-filled' : ''}`}
+                      style={{ fontSize: 22, color: isActive ? 'var(--primary)' : 'var(--on-surface-variant)' }} />
                   </div>
                   <span style={{
-                    fontSize: '0.625rem', fontWeight: isActive ? 700 : 500, letterSpacing: '0.02em',
+                    fontSize: '0.6875rem', fontWeight: isActive ? 700 : 500, letterSpacing: '0.02em',
                     color: isActive ? 'var(--primary)' : 'var(--on-surface-variant)',
                     fontFamily: 'var(--font-headline)',
                   }}>{label}</span>

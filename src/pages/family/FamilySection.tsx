@@ -1,3 +1,4 @@
+import { Icon } from '@/components/ui/Icon'
 import { useEffect, useState } from 'react'
 import { api, ApiError } from '@/lib/api'
 import { useAuthStore } from '@/store/auth.store'
@@ -86,9 +87,7 @@ function PersonRow({
           display: 'grid', placeItems: 'center',
         }}
       >
-        <span className="material-symbols-outlined" style={{ fontSize: 22 }}>
-          {person.isClaimed ? 'person' : 'child_care'}
-        </span>
+        <Icon name={person.isClaimed ? 'person' : 'child_care'} className="material-symbols-outlined" style={{ fontSize: 22 }} />
       </div>
 
       <div style={{ flex: 1, minWidth: 0 }}>
@@ -104,9 +103,7 @@ function PersonRow({
         </p>
       </div>
 
-      <span className="material-symbols-outlined" style={{ color: 'var(--outline)' }}>
-        chevron_right
-      </span>
+      <Icon name="chevron_right" className="material-symbols-outlined" style={{ color: 'var(--outline)' }} />
     </button>
 
     {onDisconnect && (
@@ -125,9 +122,7 @@ function PersonRow({
           borderRadius: 'var(--radius-lg)', color: 'var(--error)',
         }}
       >
-        <span className="material-symbols-outlined" style={{ fontSize: 20 }}>
-          {disconnecting ? 'hourglass_top' : 'link_off'}
-        </span>
+        <Icon name={disconnecting ? 'hourglass_top' : 'link_off'} className="material-symbols-outlined" style={{ fontSize: 20 }} />
       </button>
     )}
     </div>

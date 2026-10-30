@@ -1,3 +1,4 @@
+import { Icon } from '@/components/ui/Icon'
 import type { CSSProperties, ReactNode } from 'react'
 import { Card } from '@/components/ui'
 
@@ -168,9 +169,7 @@ export function CollapsibleCard({
         <span style={{ fontFamily: 'var(--font-headline)', fontWeight: 700, fontSize: '0.875rem', color: 'var(--on-surface-variant)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
           {title}
         </span>
-        <span className="material-symbols-outlined" style={{ color: 'var(--on-surface-variant)', fontSize: '1.25rem' }}>
-          {open ? 'expand_less' : 'expand_more'}
-        </span>
+        <Icon name={open ? 'expand_less' : 'expand_more'} className="material-symbols-outlined" style={{ color: 'var(--on-surface-variant)', fontSize: '1.25rem' }} />
       </button>
       {open ? <div>{children}</div> : null}
     </Card>

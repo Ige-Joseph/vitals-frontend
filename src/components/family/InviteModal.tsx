@@ -1,3 +1,4 @@
+import { Icon } from '@/components/ui/Icon'
 import { useEffect, useRef, useState } from 'react'
 import ReactDOM from 'react-dom'
 
@@ -159,7 +160,7 @@ export function InviteModal({
                 justifyContent: 'center', color: 'var(--on-surface-variant)', flexShrink: 0,
               }}
             >
-              <span className="material-symbols-outlined icon-sm">close</span>
+              <Icon name="close" className="material-symbols-outlined icon-sm" />
             </button>
           </div>
         </div>
@@ -229,13 +230,9 @@ export function InviteModal({
                       background: chosen ? 'var(--primary-fixed)' : 'transparent',
                     }}
                   >
-                    <span
-                      aria-hidden
+                    <Icon name={chosen ? 'radio_button_checked' : 'radio_button_unchecked'} aria-hidden
                       className="material-symbols-outlined"
-                      style={{ fontSize: 20, color: chosen ? 'var(--primary)' : 'var(--outline)' }}
-                    >
-                      {chosen ? 'radio_button_checked' : 'radio_button_unchecked'}
-                    </span>
+                      style={{ fontSize: 20, color: chosen ? 'var(--primary)' : 'var(--outline)' }} />
                     <span style={{ flex: 1, minWidth: 0 }}>
                       <span style={{
                         display: 'block', fontWeight: 700, fontSize: '0.9rem',

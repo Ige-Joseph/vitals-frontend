@@ -1,3 +1,5 @@
+import { AuthLayout } from '@/components/auth/AuthLayout'
+import { Icon } from '@/components/ui/Icon'
 import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/store/auth.store'
@@ -74,92 +76,10 @@ export function SignupPage() {
   }
 
   return (
-    <div style={{ minHeight: '100dvh', background: 'var(--surface)', display: 'flex', alignItems: 'stretch' }}>
-
-      {/* ── Left decorative panel (desktop) ──────────── */}
-      <div className="auth-hero" style={{
-        flex: '0 0 48%',
-        background: 'linear-gradient(135deg, #1a73e8 0%, #005bbf 60%, #004493 100%)',
-        position: 'relative', overflow: 'hidden',
-        display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '3rem',
-      }}>
-        <div style={{ position:'absolute', top:'-5%', right:'-5%', width:320, height:320, borderRadius:'50%', background:'rgba(255,255,255,0.06)' }} />
-        <div style={{ position:'absolute', bottom:'5%', left:'-8%', width:260, height:260, borderRadius:'50%', background:'rgba(255,255,255,0.05)' }} />
-
-        {/* Logo */}
-        <div style={{ position:'absolute', top:'2.5rem', left:'2.5rem', display:'flex', alignItems:'center', gap:'0.75rem' }}>
-
-          <div style={{
-            width: 38,
-            height: 38,
-            borderRadius: 12,
-            background: 'white',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            overflow: 'hidden'
-            }}>
-            <img
-              src="/icons/icon-192x192.png"
-              alt="Vitals logo"
-              style={{
-                width: '100%',
-                height: '100%',
-                objectFit: 'contain'
-              }}
-            />
-          </div>
-
-          <span style={{ fontFamily:'var(--font-headline)', fontWeight:800, fontSize:'1.25rem', color:'white' }}>Vitals</span>
-        </div>
-
-        <div style={{ color:'white', position:'relative', zIndex:1 }}>
-          <h2 style={{ fontFamily:'var(--font-headline)', fontSize:'clamp(1.75rem,2.5vw,2.25rem)', fontWeight:800, lineHeight:1.2, marginBottom:'1.25rem' }}>
-            Start your health<br />journey today
-          </h2>
-          <p style={{ color:'rgba(255,255,255,0.8)', fontSize:'0.9375rem', lineHeight:1.7, maxWidth:340 }}>
-            Join thousands of people who use Vitals to stay on top of medications, track pregnancy milestones, and build healthier habits.
-          </p>
-          <div style={{ marginTop:'2.5rem', display:'flex', flexDirection:'column', gap:'1rem' }}>
-            {[
-              { icon:'check_circle', text:'Free to start — no credit card required'   },
-              { icon:'check_circle', text:'Medication reminders with fallback email'   },
-              { icon:'check_circle', text:'Pregnancy timeline & ANC scheduling'        },
-              { icon:'check_circle', text:'AI-powered symptom insights'                },
-            ].map(f => (
-              <div key={f.text} style={{ display:'flex', alignItems:'center', gap:'0.75rem' }}>
-                <span className="material-symbols-outlined icon-filled" style={{ color:'rgba(255,255,255,0.85)', fontSize:18 }}>{f.icon}</span>
-                <span style={{ fontSize:'0.9rem', color:'rgba(255,255,255,0.85)' }}>{f.text}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* ── Right form panel ─────────────────────────── */}
-      <div style={{ flex:1, display:'flex', alignItems:'center', justifyContent:'center', padding:'2rem 1.5rem', overflowY:'auto' }}>
-        <div style={{ width:'100%', maxWidth:420 }} className="animate-fade-up">
+    <AuthLayout>
 
           {/* Mobile logo */}
-          <div className="auth-mobile-logo" style={{ display:'flex', alignItems:'center', gap:'0.625rem', marginBottom:'2rem', justifyContent:'center' }}>
-            <div style={{
-              width: 34,
-              height: 34,
-              borderRadius: 10,
-              overflow: 'hidden'
-            }}>
-              <img
-                src="/icons/icon-192x192.png"
-                alt="Vitals logo"
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'contain'
-                }}
-              />
-            </div>
-            <span style={{ fontFamily:'var(--font-headline)', fontWeight:800, fontSize:'1.25rem', color:'var(--primary)' }}>Vitals</span>
-          </div>
+
 
           <h1 style={{ fontFamily:'var(--font-headline)', fontWeight:800, fontSize:'1.75rem', color:'var(--on-surface)', marginBottom:'0.375rem' }}>
             Create your account
@@ -294,9 +214,7 @@ export function SignupPage() {
                     <div style={{ display:'flex', gap:'0.5rem', flexWrap:'wrap' }}>
                       {pwRequirements.map(r => (
                         <span key={r.text} style={{ fontSize:'0.75rem', color:r.test(password) ? '#16a34a' : 'var(--outline)', display:'flex', alignItems:'center', gap:'0.2rem' }}>
-                          <span className="material-symbols-outlined icon-filled" style={{ fontSize:12 }}>
-                            {r.test(password) ? 'check_circle' : 'radio_button_unchecked'}
-                          </span>
+                          <Icon name={r.test(password) ? 'check_circle' : 'radio_button_unchecked'} className="material-symbols-outlined icon-filled" style={{ fontSize:12 }} />
                           {r.text}
                         </span>
                       ))}
@@ -322,13 +240,6 @@ export function SignupPage() {
             Already have an account?{' '}
             <Link to="/login" style={{ color:'var(--primary)', fontWeight:700, textDecoration:'none' }}>Sign in</Link>
           </p>
-        </div>
-      </div>
-
-      <style>{`
-        @media (max-width: 800px) { .auth-hero { display: none !important; } .auth-mobile-logo { display: flex !important; } }
-        @media (min-width: 801px) { .auth-mobile-logo { display: none !important; } }
-      `}</style>
-    </div>
+        </AuthLayout>
   )
 }

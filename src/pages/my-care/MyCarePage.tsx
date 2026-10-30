@@ -1,3 +1,4 @@
+import { Icon } from '@/components/ui/Icon'
 import { lazy } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AsyncRoute } from '@/components/routing/AsyncRoute'
@@ -76,7 +77,7 @@ export function MyCarePage() {
               boxShadow: tab === id ? 'var(--shadow-sm)' : 'none',
             }}
           >
-            <span className="material-symbols-outlined icon-sm" aria-hidden="true">{icon}</span>
+            <Icon name={icon} className="material-symbols-outlined icon-sm" aria-hidden="true" />
             <span className="tab-label-text">{label}</span>
             <span className="tab-label-compact" aria-hidden="true">{{ timeline: 'Timeline', medications: 'Medicines', appointments: 'Visits', symptoms: 'Symptoms', drug: 'Drug info' }[id]}</span>
           </button>

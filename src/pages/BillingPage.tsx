@@ -1,3 +1,4 @@
+import { Icon } from '@/components/ui/Icon'
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Button, StatusBanner } from '@/components/ui'
@@ -129,13 +130,9 @@ function Includes({ items }: { items: string[] }) {
     <ul style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', margin: 0, padding: 0, listStyle: 'none' }}>
       {items.map(item => (
         <li key={item} style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start' }}>
-          <span
-            className="material-symbols-outlined"
+          <Icon name="check" className="material-symbols-outlined"
             aria-hidden
-            style={{ fontSize: 18, color: 'var(--primary)', flexShrink: 0, marginTop: 1 }}
-          >
-            check
-          </span>
+            style={{ fontSize: 18, color: 'var(--primary)', flexShrink: 0, marginTop: 1 }} />
           <span style={{ fontSize: '0.875rem', color: 'var(--on-surface-variant)' }}>{item}</span>
         </li>
       ))}
@@ -220,13 +217,9 @@ function TierCard({
                   background: chosen ? 'var(--primary-fixed)' : 'var(--surface-container-lowest)',
                 }}
               >
-                <span
-                  aria-hidden
+                <Icon name={chosen ? 'radio_button_checked' : 'radio_button_unchecked'} aria-hidden
                   className="material-symbols-outlined"
-                  style={{ fontSize: 20, color: chosen ? 'var(--primary)' : 'var(--outline)' }}
-                >
-                  {chosen ? 'radio_button_checked' : 'radio_button_unchecked'}
-                </span>
+                  style={{ fontSize: 20, color: chosen ? 'var(--primary)' : 'var(--outline)' }} />
 
                 <span style={{ flex: 1, minWidth: 0 }}>
                   <span style={{ display: 'block', fontFamily: 'var(--font-headline)', fontWeight: 700, fontSize: '0.95rem', color: 'var(--on-surface)' }}>
@@ -307,9 +300,7 @@ function CheckoutArea({
         alignItems: 'center', textAlign: 'center',
       }}
     >
-      <span className="material-symbols-outlined" aria-hidden style={{ color: 'var(--outline)' }}>
-        {icon}
-      </span>
+      <Icon name={icon} className="material-symbols-outlined" aria-hidden style={{ color: 'var(--outline)' }} />
       <p style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--on-surface)' }}>
         {title}
       </p>

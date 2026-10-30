@@ -1,3 +1,4 @@
+import { Icon } from '@/components/ui/Icon'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Badge, Button, Card } from '@/components/ui'
@@ -5,9 +6,7 @@ import { Badge, Button, Card } from '@/components/ui'
 export function PremiumBadge() {
   return (
     <Badge variant="warning">
-      <span className="material-symbols-outlined" aria-hidden="true" style={{ fontSize: 14 }}>
-        lock
-      </span>
+      <Icon name="lock" className="material-symbols-outlined" aria-hidden="true" style={{ fontSize: 14 }} />
       Premium
     </Badge>
   )

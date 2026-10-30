@@ -1,3 +1,4 @@
+import { Icon } from '@/components/ui/Icon'
 import { useCallback, useEffect, useState } from 'react'
 import { api, ApiError } from '@/lib/api'
 import { Button, Skeleton, StatusBanner } from '@/components/ui'
@@ -168,13 +169,9 @@ function IncludeList({ items }: { items: string[] }) {
     <ul style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', margin: 0, padding: 0, listStyle: 'none' }}>
       {items.map(item => (
         <li key={item} style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start' }}>
-          <span
-            className="material-symbols-outlined"
+          <Icon name="check" className="material-symbols-outlined"
             aria-hidden
-            style={{ fontSize: 18, color: 'var(--primary)', flexShrink: 0, marginTop: 1 }}
-          >
-            check
-          </span>
+            style={{ fontSize: 18, color: 'var(--primary)', flexShrink: 0, marginTop: 1 }} />
           <span style={{ fontSize: '0.85rem', color: 'var(--on-surface-variant)' }}>{item}</span>
         </li>
       ))}

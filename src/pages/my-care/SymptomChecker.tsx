@@ -1,3 +1,4 @@
+import { Icon } from '@/components/ui/Icon'
 import { useCallback, useEffect, useState } from 'react'
 import { Button, Card, EmptyState, Skeleton, StatusBanner } from '@/components/ui'
 import { ContextPhoto } from '@/components/ui/ContextPhoto'
@@ -105,7 +106,7 @@ function SymptomHistory() {
               }}
             >
               <div style={{ width: 36, height: 36, borderRadius: 'var(--radius-md)', background: 'var(--surface-container)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: 2 }}>
-                <span className="material-symbols-outlined icon-sm" style={{ color: 'var(--primary)' }} aria-hidden="true">psychology</span>
+                <Icon name="psychology" className="material-symbols-outlined icon-sm" style={{ color: 'var(--primary)' }} aria-hidden="true" />
               </div>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <p style={{ fontFamily: 'var(--font-headline)', fontWeight: 600, fontSize: '0.875rem', color: 'var(--on-surface)', lineHeight: 1.4, marginBottom: '0.375rem' }}>
@@ -125,9 +126,7 @@ function SymptomHistory() {
                   </span>
                 </div>
               </div>
-              <span className="material-symbols-outlined icon-sm" aria-hidden="true" style={{ color: 'var(--outline)', flexShrink: 0, marginTop: 4, transition: 'transform 0.2s', transform: isExpanded ? 'rotate(180deg)' : 'none' }}>
-                expand_more
-              </span>
+              <Icon name="expand_more" className="material-symbols-outlined icon-sm" aria-hidden="true" style={{ color: 'var(--outline)', flexShrink: 0, marginTop: 4, transition: 'transform 0.2s', transform: isExpanded ? 'rotate(180deg)' : 'none' }} />
             </button>
 
             {isExpanded && result && !isFallback ? (
@@ -269,7 +268,7 @@ export function SymptomChecker() {
               className="symptom-context-photo"
             />
             <div style={{ display: 'flex', gap: '0.75rem', marginBottom: '1rem', padding: '0.75rem', background: 'var(--surface-container-low)', borderRadius: 'var(--radius-lg)' }}>
-              <span className="material-symbols-outlined icon-sm" style={{ color: 'var(--tertiary)' }} aria-hidden="true">info</span>
+              <Icon name="info" className="material-symbols-outlined icon-sm" style={{ color: 'var(--tertiary)' }} aria-hidden="true" />
               <p style={{ fontSize: '0.8125rem', color: 'var(--on-surface-variant)', lineHeight: 1.5 }}>General guidance only — not a diagnosis. Always consult a qualified doctor for medical advice.</p>
             </div>
             <textarea
@@ -295,7 +294,7 @@ export function SymptomChecker() {
           {loading ? (
             <Card style={{ padding: '1.5rem', textAlign: 'center' }}>
               <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--primary-fixed)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 0.875rem' }}>
-                <span className="material-symbols-outlined animate-pulse" style={{ color: 'var(--primary)' }} aria-hidden="true">psychology</span>
+                <Icon name="psychology" className="material-symbols-outlined animate-pulse" style={{ color: 'var(--primary)' }} aria-hidden="true" />
               </div>
               <p style={{ fontFamily: 'var(--font-headline)', fontWeight: 700 }}>Analysing symptoms…</p>
               <p style={{ fontSize: '0.875rem', color: 'var(--on-surface-variant)', marginTop: '0.25rem' }}>This usually takes a few seconds.</p>
@@ -305,7 +304,7 @@ export function SymptomChecker() {
           {result && severityConfig ? (
             <div className="animate-scale-in" style={{ display: 'flex', flexDirection: 'column', gap: '0.875rem' }}>
               <div style={{ padding: '1rem 1.25rem', background: severityConfig.bg, borderRadius: 'var(--radius-xl)', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                <span className="material-symbols-outlined icon-filled" style={{ color: severityConfig.color }} aria-hidden="true">{severityConfig.icon}</span>
+                <Icon name={severityConfig.icon} className="material-symbols-outlined icon-filled" style={{ color: severityConfig.color }} aria-hidden="true" />
                 <div>
                   <p style={{ fontWeight: 700, color: severityConfig.color, fontSize: '0.9375rem', fontFamily: 'var(--font-headline)' }}>Severity: {severityConfig.label}</p>
                   <p style={{ fontSize: '0.8125rem', color: severityConfig.color, opacity: 0.85 }}>{result.summary}</p>

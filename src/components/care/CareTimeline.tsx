@@ -1,3 +1,4 @@
+import { Icon } from '@/components/ui/Icon'
 import React, { useCallback, useEffect, useState } from 'react'
 import { api, ApiError } from '@/lib/api'
 import { Button, Card, EmptyState, Skeleton, StatusBanner, Badge } from '@/components/ui'
@@ -90,9 +91,7 @@ function CareEventCard({
             flexShrink: 0,
           }}
         >
-          <span className="material-symbols-outlined" style={{ color: 'var(--primary)' }}>
-            {icon}
-          </span>
+          <Icon name={icon} className="material-symbols-outlined" style={{ color: 'var(--primary)' }} />
         </div>
 
         <div style={{ flex: 1, minWidth: 0 }}>
@@ -155,9 +154,7 @@ function CareEventCard({
                 gap: '0.25rem',
               }}
             >
-              <span className="material-symbols-outlined icon-sm" style={{ fontSize: 15 }}>
-                schedule
-              </span>
+              <Icon name="schedule" className="material-symbols-outlined icon-sm" style={{ fontSize: 15 }} />
               {isToday(event.scheduledFor) ? 'Today' : date} · {time}
             </span>
 

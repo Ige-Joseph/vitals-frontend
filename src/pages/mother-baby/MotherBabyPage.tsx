@@ -1,3 +1,4 @@
+import { Icon } from '@/components/ui/Icon'
 import { lazy, useCallback, useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AsyncRoute } from '@/components/routing/AsyncRoute'
@@ -127,7 +128,7 @@ export function MotherBabyPage() {
             fontFamily: 'var(--font-headline)', fontWeight: tab === id ? 700 : 500,
             fontSize: '0.875rem', cursor: 'pointer', boxShadow: tab === id ? 'var(--shadow-sm)' : 'none', transition: 'all 0.2s',
           }}>
-            <span className="material-symbols-outlined icon-sm" aria-hidden="true">{icon}</span>
+            <Icon name={icon} className="material-symbols-outlined icon-sm" aria-hidden="true" />
             <span>{label}</span>
           </button>
         ))}

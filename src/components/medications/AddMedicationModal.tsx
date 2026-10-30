@@ -1,3 +1,4 @@
+import { Icon } from '@/components/ui/Icon'
 import React, { useEffect, useRef, useState } from 'react'
 import ReactDOM from 'react-dom'
 
@@ -267,7 +268,7 @@ export function AddMedicationModal({
                 flexShrink: 0,
               }}
             >
-              <span className="material-symbols-outlined icon-sm">close</span>
+              <Icon name="close" className="material-symbols-outlined icon-sm" />
             </button>
           </div>
         </div>
@@ -296,12 +297,8 @@ export function AddMedicationModal({
               flexShrink: 0,
             }}
           >
-            <span
-              className="material-symbols-outlined icon-sm"
-              style={{ color: 'var(--primary)', marginTop: 2, flexShrink: 0 }}
-            >
-              notifications_active
-            </span>
+            <Icon name="notifications_active" className="material-symbols-outlined icon-sm"
+              style={{ color: 'var(--primary)', marginTop: 2, flexShrink: 0 }} />
 
             <p
               style={{

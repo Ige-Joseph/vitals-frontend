@@ -1,3 +1,4 @@
+import { Icon } from '@/components/ui/Icon'
 import { Badge, Button, Card, StatusBanner } from '@/components/ui'
 import type { PushState } from '@/hooks/usePushNotifications'
 import type { User } from '@/store/auth.store'
@@ -52,7 +53,7 @@ export function UserSummaryCard({
       {!user?.emailVerified ? (
         <div style={{ padding: '0.875rem', background: 'var(--tertiary-fixed)', borderRadius: 'var(--radius-xl)', display: 'flex', flexDirection: 'column', gap: '0.875rem' }}>
           <div style={{ display: 'flex', gap: '0.625rem', alignItems: 'center' }}>
-            <span className="material-symbols-outlined icon-sm" style={{ color: 'var(--tertiary)' }}>mail</span>
+            <Icon name="mail" className="material-symbols-outlined icon-sm" style={{ color: 'var(--tertiary)' }} />
             <p style={{ fontSize: '0.8125rem', color: 'var(--tertiary)', fontWeight: 500, lineHeight: 1.5 }}>
               Please verify your email to unlock all features.
             </p>
@@ -139,7 +140,7 @@ export function NotificationSettings({
     <CollapsibleCard title="Notifications" open={open} onToggle={onToggle} className="animate-fade-up delay-200">
       <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', padding: '0.875rem', background: presentation.background, borderRadius: 'var(--radius-xl)' }}>
         <div style={{ width: 40, height: 40, borderRadius: '50%', background: 'rgba(255,255,255,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <span className="material-symbols-outlined icon-sm icon-filled" style={{ color: presentation.color }}>{presentation.icon}</span>
+          <Icon name={presentation.icon} className="material-symbols-outlined icon-sm icon-filled" style={{ color: presentation.color }} />
         </div>
         <div style={{ flex: 1 }}>
           <p style={{ fontFamily: 'var(--font-headline)', fontWeight: 700, fontSize: '0.9rem', color: presentation.color }}>{presentation.label}</p>
@@ -169,9 +170,7 @@ export function CalendarSettings({
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', padding: '1rem', background: 'var(--primary-fixed)', borderRadius: 'var(--radius-xl)' }}>
           <div style={{ display: 'flex', gap: '0.875rem', alignItems: 'flex-start' }}>
             <div style={{ width: 40, height: 40, borderRadius: '50%', background: 'rgba(255,255,255,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-              <span className="material-symbols-outlined icon-sm" style={{ color: 'var(--primary)' }}>
-                event
-              </span>
+              <Icon name="event" className="material-symbols-outlined icon-sm" style={{ color: 'var(--primary)' }} />
             </div>
             <div style={{ minWidth: 0, flex: 1 }}>
               <p style={{ fontFamily: 'var(--font-headline)', fontWeight: 700, fontSize: '0.9rem', color: 'var(--primary)' }}>
