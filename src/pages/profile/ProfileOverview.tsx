@@ -1,3 +1,4 @@
+import { CareReminderPreferences } from './CareReminderPreferences'
 import { Icon } from '@/components/ui/Icon'
 import { Badge, Button, Card, StatusBanner } from '@/components/ui'
 import type { PushState } from '@/hooks/usePushNotifications'
@@ -131,7 +132,7 @@ export function NotificationSettings({
 }) {
   const presentation = PUSH_PRESENTATION[pushState]
   const description = pushState === 'enabled'
-    ? 'Medication and care reminders will be delivered as push notifications.'
+    ? 'Push notifications are enabled on this device.'
     : pushState === 'denied'
       ? 'Allow notifications in your browser settings to enable reminders.'
       : 'Enable to receive timely medication and care reminders.'
@@ -153,6 +154,7 @@ export function NotificationSettings({
           <StatusBanner type="info" message="To re-enable: click the lock icon in your browser address bar → Notifications → Allow." />
         </div>
       ) : null}
+      <CareReminderPreferences />
     </CollapsibleCard>
   )
 }
