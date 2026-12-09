@@ -184,6 +184,11 @@ export function ProfilePage() {
       <div className="animate-fade-up">
         <Button variant="danger" onClick={logout} style={{ width: '100%' }} icon="logout">Sign out</Button>
       </div>
+      <nav aria-label="Policies and account deletion" style={{ borderTop: '1px solid var(--outline-variant)', paddingTop: '0.75rem', display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '0.25rem 1.25rem', fontSize: '0.875rem' }}>
+        <a style={{ paddingBlock: '0.65rem', color: 'var(--primary)' }} href="https://joinvitals.loamlyntech.com/privacy">Privacy policy</a>
+        <a style={{ paddingBlock: '0.65rem', color: 'var(--primary)' }} href="https://joinvitals.loamlyntech.com/terms">Terms of use</a>
+        <a style={{ paddingBlock: '0.65rem', color: 'var(--primary)' }} href="/delete-account">Request account deletion</a>
+      </nav>
     </div>
   )
 }

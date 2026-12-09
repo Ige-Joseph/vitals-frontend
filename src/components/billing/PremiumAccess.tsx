@@ -84,7 +84,7 @@ export function DailyQuotaStatus({
     >
       {hasUsage ? (
         <p style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--on-surface)' }}>
-          {label}: {used} of {limit} used today
+          {tier && (tier === 'PREMIUM' ? 'Premium plan / ' : 'Free plan / ')}{label}: {used} of {limit} used today
         </p>
       ) : null}
       {reached ? (

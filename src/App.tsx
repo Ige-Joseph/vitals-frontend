@@ -30,6 +30,7 @@ const MyCarePage = lazy(() => import('@/pages/my-care/MyCarePage').then((module)
 const MotherBabyPage = lazy(() => import('@/pages/mother-baby/MotherBabyPage').then((module) => ({ default: module.MotherBabyPage })))
 const ArticlesPage = lazy(() => import('@/pages/ArticlesPage').then((module) => ({ default: module.ArticlesPage })))
 const FamilyPage = lazy(() => import('@/pages/family/FamilyPage').then(module => ({ default: module.FamilyPage })))
+const DeleteAccountPage = lazy(() => import('@/pages/DeleteAccountPage'))
 const ProfilePage = lazy(() => import('@/pages/profile/ProfilePage').then((module) => ({ default: module.ProfilePage })))
 
 
@@ -104,6 +105,7 @@ export default function App() {
       <Routes>
         <Route path="/login" element={<RequireGuest><LoginPage /></RequireGuest>} />
         <Route path="/signup" element={<RequireGuest><SignupPage /></RequireGuest>} />
+        <Route path="/delete-account" element={<AsyncRoute label="account deletion"><DeleteAccountPage /></AsyncRoute>} />
         <Route path="/forgot-password" element={<RequireGuest><ForgotPasswordPage /></RequireGuest>} />
         <Route path="/reset-password" element={<RequireGuest><ResetPasswordPage /></RequireGuest>} />
         <Route path="/verify-email" element={<AsyncRoute label="email verification"><VerifyEmailPage /></AsyncRoute>} />
