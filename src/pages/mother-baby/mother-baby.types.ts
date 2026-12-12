@@ -12,7 +12,18 @@ export interface Milestone {
   eventType: string
 }
 
+export interface PastPregnancy {
+  id: string
+  lmpDate: string
+  birthDate: string | null
+  previousChildren: number | null
+  children: { id: string; status: string; person: { displayName: string; dateOfBirth: string | null } | null }[]
+  carePlan: { careEvents: { id: string; title: string; scheduledFor: string }[] }
+}
+
 export interface PregnancyTimeline {
+  pregnancyId: string
+  previousChildren?: number | null
   currentWeek: number
   trimester: number
   expectedDeliveryDate: string

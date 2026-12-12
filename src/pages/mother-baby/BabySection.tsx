@@ -73,7 +73,7 @@ function BabySetupForm({ onSuccess }: BabySetupFormProps) {
   )
 }
 
-function BabyTimeline({ plan, onReset }: { plan: BabyPlan; onReset: () => void }) {
+function BabyTimeline({ plan, onReset }: { plan: BabyPlan; onReset?: () => void }) {
   const events = plan.careEvents ?? []
   const babyName = plan.metadata?.babyName ?? 'Baby'
   const deliveryDate = plan.metadata?.deliveryDate
@@ -155,7 +155,7 @@ function BabyTimeline({ plan, onReset }: { plan: BabyPlan; onReset: () => void }
       </Card>
 
       <div style={{ display: 'flex', justifyContent: 'center', marginTop: '0.5rem' }}>
-        <button type="button" onClick={onReset} style={{
+        <button hidden={!onReset} type="button" onClick={onReset} style={{
           background: 'none', border: 'none', color: 'var(--outline)', fontSize: '0.8125rem',
           fontWeight: 600, cursor: 'pointer', opacity: 0.7,
         }}>
@@ -166,7 +166,7 @@ function BabyTimeline({ plan, onReset }: { plan: BabyPlan; onReset: () => void }
   )
 }
 
-export function BabySection() {
+export function BabySection({ selectedChild = '' }: { selectedChild?: string }) {
   const [plans, setPlans] = useState<BabyPlan[]>([])
   const [loading, setLoading] = useState(true)
   const [showForm, setShowForm] = useState(false)
@@ -227,7 +227,8 @@ export function BabySection() {
   return (
     <>
       {error ? <div style={{ marginBottom: '1rem' }}><StatusBanner type="error" message={error} /></div> : null}
-      <BabyTimeline plan={plans[0]} onReset={() => setShowResetModal(true)} />
+      <h2>My children</h2>
+      {[...plans].sort((a,b) => Number(b.id === selectedChild) - Number(a.id === selectedChild)).map(plan => <BabyTimeline key={plan.id} plan={plan} onReset={plans.length === 1 ? () => setShowResetModal(true) : undefined} />)}
 
       {showResetModal ? createPortal(
         <div role="presentation" style={{

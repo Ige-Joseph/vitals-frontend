@@ -24,6 +24,7 @@ export function PregnancySetupForm({ onSuccess }: { onSuccess: (timeline: Pregna
   const { requestPermissionAndRegister, pushState } = usePushNotifications()
   const [inputMode, setInputMode] = useState<'lmp' | 'week'>('lmp')
   const [lmpDate, setLmpDate] = useState('')
+  const [previous, setPrevious] = useState('')
   const [weekNumber, setWeekNumber] = useState('')
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
@@ -40,7 +41,7 @@ export function PregnancySetupForm({ onSuccess }: { onSuccess: (timeline: Pregna
         ? { lmpDate }
         : { pregnancyWeekAtSetup: Number.parseInt(weekNumber, 10) }
 
-      await api.post('/api/v1/mother-baby/setup', payload)
+      await api.post('/api/v1/mother-baby/setup', { ...payload, ...(previous ? { previousChildren: Number(previous) } : {}) })
       const timeline = await api.get<PregnancyTimeline>('/api/v1/mother-baby/timeline')
       onSuccess(timeline)
     } catch (requestError) {
@@ -116,6 +117,7 @@ export function PregnancySetupForm({ onSuccess }: { onSuccess: (timeline: Pregna
             <p style={{ fontSize: '0.8125rem', color: 'var(--outline)' }}>Enter a number between 1 and 42.</p>
           </div>
         )}
+        <Input label="Children before this pregnancy (optional)" type="number" min={0} step={1} value={previous} onChange={e => setPrevious(e.target.value)} />
         <Button type="submit" loading={saving} style={{ marginTop: '0.25rem' }}>Generate my timeline</Button>
       </form>
     </Card>
@@ -241,7 +243,7 @@ export function PregnancyTimelineView({ timeline, onReset }: { timeline: Pregnan
           background: 'none', border: 'none', color: 'var(--outline)', fontSize: '0.8125rem',
           fontWeight: 600, cursor: 'pointer', opacity: 0.7,
         }}>
-          Reset pregnancy timeline
+          End pregnancy tracking
         </button>
       </div>
     </div>
