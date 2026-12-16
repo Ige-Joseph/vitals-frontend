@@ -1,0 +1,14 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "health.vitals.app",
+      "sha256_cert_fingerprints": [
+        "22:AE:58:45:2B:77:76:67:DB:67:32:3D:8F:FB:BC:DE:E5:23:CC:65:88:4F:AE:47:C5:CC:21:08:3A:DB:27:74",
+        "E8:1B:04:41:4C:4B:11:26:8B:98:A2:B6:9C:11:C0:75:05:13:7D:41:B4:81:41:D8:58:0E:84:A1:4D:56:E7:9E",
+        "82:01:5C:0A:3B:2F:6C:29:B5:C0:D3:7F:7B:23:1B:DD:AF:82:57:F5:02:2F:4D:D9:E7:6B:01:CE:C3:1B:DD:3D"
+      ]
+    }
+  }
+]
