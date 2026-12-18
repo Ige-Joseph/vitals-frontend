@@ -1,9 +1,9 @@
+import type { PersonListEntry } from '../family/FamilySection'
+import { noteNotice } from './education'
+import { EducationPanel } from './EducationPanel'
 import { Icon } from '@/components/ui/Icon'
 import { useCallback, useEffect, useState } from 'react'
-import { Button, Card, EmptyState, Skeleton, StatusBanner } from '@/components/ui'
-import { ContextPhoto } from '@/components/ui/ContextPhoto'
-import { DailyQuotaStatus } from '@/components/billing/PremiumAccess'
-import { useBillingTier, useDailyUsage } from '@/hooks/useBillingStatus'
+import { Button, EmptyState, Skeleton } from '@/components/ui'
 import { api, ApiError } from '@/lib/api'
 import type { Pagination, SymptomEntry } from './my-care.types'
 
@@ -13,15 +13,6 @@ const SEVERITY_CONFIG = {
   high: { color: 'var(--error)', bg: 'var(--error-container)', label: 'High', icon: 'error' },
   emergency: { color: '#7f1d1d', bg: '#fee2e2', label: 'Emergency', icon: 'emergency' },
 } as const
-
-type SymptomResult = {
-  id: string
-  severity: string
-  summary: string
-  guidance: string
-  disclaimer: string
-  seekCareIf: string[]
-}
 
 function SeverityBadge({ severity }: { severity: string }) {
   const config = SEVERITY_CONFIG[severity as keyof typeof SEVERITY_CONFIG]
@@ -40,7 +31,7 @@ function SeverityBadge({ severity }: { severity: string }) {
   )
 }
 
-function SymptomHistory() {
+function SymptomHistory({ personId }: { personId?: string }) {
   const [entries, setEntries] = useState<SymptomEntry[]>([])
   const [pagination, setPagination] = useState<Pagination | null>(null)
   const [page, setPage] = useState(1)
@@ -53,7 +44,7 @@ function SymptomHistory() {
     setLoadError('')
     try {
       const response = await api.get<{ entries: SymptomEntry[]; pagination: Pagination }>(
-        `/api/v1/symptoms/history?page=${requestedPage}&limit=10`,
+        `/api/v1/symptoms/history?page=${requestedPage}&limit=10${personId ? '&personId=' + encodeURIComponent(personId) : ''}`,
       )
       setEntries(response.entries)
       setPagination(response.pagination)
@@ -62,7 +53,7 @@ function SymptomHistory() {
     } finally {
       setLoading(false)
     }
-  }, [])
+  }, [personId])
 
   useEffect(() => {
     void load(page)
@@ -81,7 +72,7 @@ function SymptomHistory() {
   }
 
   if (entries.length === 0) {
-    return <EmptyState icon="history" title="No symptom checks yet" description="Your past AI symptom checks will appear here." />
+    return <EmptyState icon="history" title="No symptom notes yet" description="Saved notes and previous checks will appear here." />
   }
 
   return (
@@ -109,8 +100,8 @@ function SymptomHistory() {
                 <Icon name="psychology" className="material-symbols-outlined icon-sm" style={{ color: 'var(--primary)' }} aria-hidden="true" />
               </div>
               <div style={{ flex: 1, minWidth: 0 }}>
-                <p style={{ fontFamily: 'var(--font-headline)', fontWeight: 600, fontSize: '0.875rem', color: 'var(--on-surface)', lineHeight: 1.4, marginBottom: '0.375rem' }}>
-                  {entry.symptomsText.slice(0, 100)}{entry.symptomsText.length > 100 ? '…' : ''}
+                <p style={{ fontFamily: 'var(--font-headline)', fontWeight: 600, fontSize: '0.875rem', color: 'var(--on-surface)', lineHeight: 1.4, overflowWrap: 'anywhere', whiteSpace: 'pre-wrap', marginBottom: '0.375rem' }}>
+                  {isExpanded ? entry.symptomsText : entry.symptomsText.slice(0, 100)}{!isExpanded && entry.symptomsText.length > 100 ? '…' : ''}
                 </p>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
                   {entry.severity && !isFallback ? <SeverityBadge severity={entry.severity} /> : null}
@@ -158,7 +149,7 @@ function SymptomHistory() {
             {isExpanded && isFallback ? (
               <div style={{ padding: '0 1.125rem 1rem', borderTop: '1px solid var(--outline-variant)' }}>
                 <p style={{ paddingTop: '0.875rem', fontSize: '0.875rem', color: 'var(--on-surface-variant)', lineHeight: 1.6 }}>
-                  {result?.guidance ?? 'AI analysis was unavailable at the time of this check. Please try again or consult a qualified healthcare professional.'}
+                  {result?.guidance ?? 'No assessment was saved for this entry. Consult a qualified healthcare professional for personal advice.'}
                 </p>
               </div>
             ) : null}
@@ -177,165 +168,57 @@ function SymptomHistory() {
   )
 }
 
-export function SymptomChecker() {
-  const [view, setView] = useState<'check' | 'history'>('check')
+export function SymptomChecker({ personId }: { personId?: string }) {
+  const [view, setView] = useState('Learn')
   const [text, setText] = useState('')
-  const [loading, setLoading] = useState(false)
-  const [result, setResult] = useState<SymptomResult | null>(null)
   const [error, setError] = useState('')
-  const [quotaMessage, setQuotaMessage] = useState('')
-  const { tier } = useBillingTier()
-  const { usage, loading: usageLoading, reload: reloadUsage } = useDailyUsage()
-  const symptomUsage = usage?.symptomChecks
+  const [busy, setBusy] = useState(false)
+  const [subject, setSubject] = useState<PersonListEntry | null>(null)
+  const [accessError, setAccessError] = useState(false)
+  const [retry, setRetry] = useState(0)
   useEffect(() => {
-    if (quotaMessage && symptomUsage && symptomUsage.used < symptomUsage.limit) {
-      setQuotaMessage('')
-    }
-  }, [quotaMessage, symptomUsage])
-  const quotaReached = Boolean(
-    quotaMessage || (symptomUsage && symptomUsage.used >= symptomUsage.limit),
-  )
-
-  const handleCheck = async () => {
-    if (!text.trim()) return
-
-    setLoading(true)
+    if (!personId) return
+    let current = true
+    setAccessError(false)
+    api.get<PersonListEntry[]>('/api/v1/persons').then(people => {
+      if (!current) return
+      const match = people.find(person => person.personId === personId)
+      if (match) setSubject(match)
+      else setAccessError(true)
+    }).catch(() => { if (current) setAccessError(true) })
+    return () => { current = false }
+  }, [personId, retry])
+  const canWrite = !personId || (subject?.personId === personId && ['OWNER', 'CAREGIVER'].includes(subject.role))
+  async function save() {
+    if (!canWrite || !text.trim() || busy) return
+    setBusy(true)
     setError('')
-    setResult(null)
     try {
-      const response = await api.post<SymptomResult>('/api/v1/symptoms/check', { symptomsText: text })
-      setResult(response)
-      void reloadUsage()
-    } catch (requestError) {
-      if (requestError instanceof ApiError && requestError.errorCode === 'QUOTA_EXCEEDED') {
-        setQuotaMessage(requestError.message)
-        void reloadUsage()
-      } else {
-        setError(requestError instanceof ApiError ? requestError.message : 'Symptom check failed. Please try again.')
-      }
-    } finally {
-      setLoading(false)
-    }
+      await api.post('/api/v1/symptoms/notes' + (personId ? '?personId=' + encodeURIComponent(personId) : ''), { symptomsText: text.trim() })
+      setText('')
+      setView('History')
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message : 'Could not save your note. Please try again.')
+    } finally { setBusy(false) }
   }
-
-  const severityConfig = result
-    ? SEVERITY_CONFIG[result.severity as keyof typeof SEVERITY_CONFIG]
-    : null
-
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-      <div role="tablist" aria-label="Symptom checker views" style={{ display: 'flex', gap: '0.375rem', background: 'var(--surface-container)', borderRadius: 'var(--radius-xl)', padding: '0.25rem' }}>
-        {(['check', 'history'] as const).map(option => (
-          <button
-            key={option}
-            type="button"
-            role="tab"
-            aria-selected={view === option}
-            onClick={() => setView(option)}
-            style={{
-              flex: 1, padding: '0.5rem', borderRadius: 'var(--radius-lg)', border: 'none',
-              background: view === option ? 'var(--surface-container-lowest)' : 'transparent',
-              color: view === option ? 'var(--primary)' : 'var(--on-surface-variant)',
-              fontFamily: 'var(--font-headline)', fontWeight: view === option ? 700 : 500,
-              fontSize: '0.875rem', cursor: 'pointer', transition: 'all 0.15s',
-              boxShadow: view === option ? 'var(--shadow-sm)' : 'none',
-            }}
-          >
-            {option === 'check' ? 'New check' : 'History'}
-          </button>
-        ))}
-      </div>
-
-      {view === 'check' ? (
-        <>
-          <DailyQuotaStatus
-            label="Symptom checks"
-            used={symptomUsage?.used}
-            limit={symptomUsage?.limit}
-            tier={tier}
-            loading={usageLoading}
-            reachedOverride={Boolean(quotaMessage)}
-            limitMessage={quotaMessage || undefined}
-          />
-          <Card style={{ padding: '1.25rem' }}>
-            <ContextPhoto
-              src="/images/contextual/dashboard-digital-health.webp"
-              srcSet="/images/contextual/dashboard-digital-health-480.webp 480w, /images/contextual/dashboard-digital-health.webp 1024w"
-              sizes="(max-width: 480px) calc(100vw - 5.5rem), 560px"
-              width={1024}
-              height={683}
-              alt=""
-              className="symptom-context-photo"
-            />
-            <div style={{ display: 'flex', gap: '0.75rem', marginBottom: '1rem', padding: '0.75rem', background: 'var(--surface-container-low)', borderRadius: 'var(--radius-lg)' }}>
-              <Icon name="info" className="material-symbols-outlined icon-sm" style={{ color: 'var(--tertiary)' }} aria-hidden="true" />
-              <p style={{ fontSize: '0.8125rem', color: 'var(--on-surface-variant)', lineHeight: 1.5 }}>General guidance only — not a diagnosis. Always consult a qualified doctor for medical advice.</p>
-            </div>
-            <textarea
-              value={text}
-              onChange={event => setText(event.target.value)}
-              placeholder="Describe your symptoms… e.g. I've had a headache and mild fever for 2 days"
-              style={{
-                width: '100%', minHeight: 120, padding: '0.875rem 1rem',
-                background: 'var(--surface-container-low)', border: '1.5px solid var(--outline-variant)',
-                borderRadius: 'var(--radius-lg)', fontFamily: 'var(--font-body)', fontSize: '0.9375rem',
-                color: 'var(--on-surface)', resize: 'vertical', outline: 'none', lineHeight: 1.6,
-                transition: 'border-color 0.2s',
-              }}
-              onFocus={event => (event.target.style.borderColor = 'var(--primary)')}
-              onBlur={event => (event.target.style.borderColor = 'var(--outline-variant)')}
-            />
-            {error ? <div style={{ marginTop: '0.75rem' }}><StatusBanner type="error" message={error} /></div> : null}
-            <Button onClick={handleCheck} loading={loading} style={{ width: '100%', marginTop: '1rem' }} disabled={!text.trim() || quotaReached} icon="psychology">
-              {loading ? 'Analysing…' : 'Check symptoms'}
-            </Button>
-          </Card>
-
-          {loading ? (
-            <Card style={{ padding: '1.5rem', textAlign: 'center' }}>
-              <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--primary-fixed)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 0.875rem' }}>
-                <Icon name="psychology" className="material-symbols-outlined animate-pulse" style={{ color: 'var(--primary)' }} aria-hidden="true" />
-              </div>
-              <p style={{ fontFamily: 'var(--font-headline)', fontWeight: 700 }}>Analysing symptoms…</p>
-              <p style={{ fontSize: '0.875rem', color: 'var(--on-surface-variant)', marginTop: '0.25rem' }}>This usually takes a few seconds.</p>
-            </Card>
-          ) : null}
-
-          {result && severityConfig ? (
-            <div className="animate-scale-in" style={{ display: 'flex', flexDirection: 'column', gap: '0.875rem' }}>
-              <div style={{ padding: '1rem 1.25rem', background: severityConfig.bg, borderRadius: 'var(--radius-xl)', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                <Icon name={severityConfig.icon} className="material-symbols-outlined icon-filled" style={{ color: severityConfig.color }} aria-hidden="true" />
-                <div>
-                  <p style={{ fontWeight: 700, color: severityConfig.color, fontSize: '0.9375rem', fontFamily: 'var(--font-headline)' }}>Severity: {severityConfig.label}</p>
-                  <p style={{ fontSize: '0.8125rem', color: severityConfig.color, opacity: 0.85 }}>{result.summary}</p>
-                </div>
-              </div>
-              <Card style={{ padding: '1.25rem' }}>
-                <p style={{ fontFamily: 'var(--font-headline)', fontWeight: 700, fontSize: '0.875rem', color: 'var(--on-surface-variant)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.625rem' }}>Guidance</p>
-                <p style={{ fontSize: '0.9375rem', color: 'var(--on-surface)', lineHeight: 1.65 }}>{result.guidance}</p>
-              </Card>
-              {result.seekCareIf.length > 0 ? (
-                <Card style={{ padding: '1.25rem' }}>
-                  <p style={{ fontFamily: 'var(--font-headline)', fontWeight: 700, fontSize: '0.875rem', color: 'var(--error)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.625rem' }}>Seek care if</p>
-                  <ul style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                    {result.seekCareIf.map((condition, index) => (
-                      <li key={`${condition}-${index}`} style={{ display: 'flex', gap: '0.625rem', fontSize: '0.875rem', color: 'var(--on-surface)', lineHeight: 1.5 }}>
-                        <span style={{ color: 'var(--error)', fontWeight: 700, flexShrink: 0 }}>•</span>{condition}
-                      </li>
-                    ))}
-                  </ul>
-                </Card>
-              ) : null}
-              <div style={{ padding: '0.75rem 1rem', background: 'var(--surface-container)', borderRadius: 'var(--radius-lg)' }}>
-                <p style={{ fontSize: '0.8125rem', color: 'var(--outline)', lineHeight: 1.5 }}>{result.disclaimer}</p>
-              </div>
-              <Button variant="ghost" size="sm" onClick={() => setView('history')} icon="history">View past checks</Button>
-            </div>
-          ) : null}
-        </>
-      ) : (
-        <SymptomHistory />
-      )}
+  return <div style={{ display: 'grid', gap: 16 }}>
+    <div role="group" aria-label="Symptoms" style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+      {['Learn','Journal','History'].map(v => <Button key={v} aria-pressed={view === v} disabled={busy} variant={view === v ? 'primary' : 'ghost'} onClick={() => setView(v)}>{v}</Button>)}
     </div>
-  )
+    {view !== 'Learn' && subject && <p>Care record for <strong>{subject.displayName}</strong></p>}
+    {view === 'Learn' ? <EducationPanel kind="symptoms" />
+      : personId && accessError ? <EmptyState icon="lock" title="Could not confirm access" description="Check your connection or select the record again." action={<Button onClick={() => setRetry(x => x + 1)}>Try again</Button>} />
+      : personId && !subject ? <Skeleton height={100} />
+      : view === 'History' ? <SymptomHistory personId={personId} />
+      : !canWrite ? <p>This care record is read-only. You can view saved notes in History.</p>
+      : <>
+      <p>{noteNotice}</p>
+      <label>Symptom note
+        <textarea rows={5} maxLength={1000} placeholder="What changed and when?" disabled={busy} value={text} onChange={e => setText(e.target.value)}
+          style={{ display: 'block', width: '100%', boxSizing: 'border-box', marginTop: 8, padding: 16, borderRadius: 16, background: 'var(--surface-container)', color: 'inherit', font: 'inherit' }} />
+      </label>
+      {error && <p role="alert">{error}</p>}
+      <Button disabled={busy || !text.trim()} onClick={save}>{busy ? 'Saving...' : 'Save note'}</Button>
+    </>}
+  </div>
 }

@@ -459,27 +459,7 @@ export function DashboardPage() {
         </div>
       )}
 
-      {/* AI usage + Mood */}
-      <div className="animate-fade-up delay-400" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.875rem', marginBottom: '2rem' }}>
-        {/* Usage */}
-        <Card style={{ padding: '1.25rem' }}>
-          <p style={{ fontFamily: 'var(--font-headline)', fontWeight: 700, fontSize: '0.8125rem', color: 'var(--on-surface-variant)', letterSpacing: '0.04em', textTransform: 'uppercase', marginBottom: '1rem' }}>AI today</p>
-          {data?.usageSummary && [
-              { label: 'Symptom checks', used: data.usageSummary.symptomChecksUsed, limit: data.usageSummary.symptomChecksLimit },
-              { label: 'Drug information', used: data.usageSummary.drugDetectionsUsed, limit: data.usageSummary.drugDetectionsLimit },
-          ].map(({ label, used, limit }) => (
-            <div key={label} style={{ marginBottom: '0.75rem' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.25rem' }}>
-                <span style={{ fontSize: '0.8125rem', color: 'var(--on-surface-variant)' }}>{label}</span>
-                <span style={{ fontSize: '0.8125rem', fontWeight: 700, color: used >= limit ? 'var(--error)' : 'var(--primary)' }}>{used}/{limit}</span>
-              </div>
-              <div style={{ height: 4, borderRadius: 99, background: 'var(--surface-container-high)' }}>
-                <div style={{ height: '100%', width: limit > 0 ? `${Math.min(100, (used / limit) * 100)}%` : '0%', background: used >= limit ? 'var(--error)' : 'var(--gradient-primary)', borderRadius: 99, transition: 'width 0.4s' }} />
-              </div>
-            </div>
-          ))}
-        </Card>
-
+      <div className="animate-fade-up delay-400" style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '0.875rem', marginBottom: '2rem' }}>
         {/* Latest mood */}
         <Card style={{ padding: '1.25rem', cursor: 'pointer' }} onClick={() => nav('/mother-baby?tab=mood')}>
           <p style={{ fontFamily: 'var(--font-headline)', fontWeight: 700, fontSize: '0.8125rem', color: 'var(--on-surface-variant)', letterSpacing: '0.04em', textTransform: 'uppercase', marginBottom: '0.875rem' }}>Last mood</p>

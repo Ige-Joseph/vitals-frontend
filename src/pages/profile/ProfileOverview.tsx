@@ -4,7 +4,6 @@ import { Badge, Button, Card, StatusBanner } from '@/components/ui'
 import type { PushState } from '@/hooks/usePushNotifications'
 import type { User } from '@/store/auth.store'
 import { CollapsibleCard, SectionHeader } from './ProfileControls'
-import type { Usage } from './profile.types'
 import { remainingProfileFields } from './profile.utils'
 
 const PUSH_PRESENTATION: Record<PushState, {
@@ -185,43 +184,6 @@ export function CalendarSettings({
           </div>
         </div>
       </div>
-    </CollapsibleCard>
-  )
-}
-
-export function UsageSettings({
-  usage,
-  open,
-  onToggle,
-}: {
-  usage: Usage | null
-  open: boolean
-  onToggle: () => void
-}) {
-  if (!usage) return null
-
-  const entries = [
-    { label: 'Symptom checks', ...usage.symptomChecks },
-    { label: 'Drug information checks', ...usage.drugDetections },
-  ]
-
-  return (
-    <CollapsibleCard title="Daily AI usage" open={open} onToggle={onToggle} className="animate-fade-up delay-300">
-      {entries.map(({ label, used, limit }) => {
-        const percent = limit > 0 ? Math.min(100, used / limit * 100) : 0
-        return (
-          <div key={label} style={{ marginBottom: '0.875rem' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.375rem' }}>
-              <span style={{ fontSize: '0.875rem', color: 'var(--on-surface)' }}>{label}</span>
-              <span style={{ fontSize: '0.875rem', fontWeight: 700, color: used >= limit ? 'var(--error)' : 'var(--on-surface)' }}>{used} / {limit}</span>
-            </div>
-            <div style={{ height: 6, borderRadius: 99, background: 'var(--surface-container-high)', overflow: 'hidden' }}>
-              <div style={{ height: '100%', width: `${percent}%`, background: used >= limit ? 'var(--error)' : 'var(--gradient-primary)', borderRadius: 99, transition: 'width 0.4s' }} />
-            </div>
-          </div>
-        )
-      })}
-      <p style={{ fontSize: '0.8125rem', color: 'var(--outline)', marginTop: '0.25rem' }}>Quotas reset daily at midnight.</p>
     </CollapsibleCard>
   )
 }

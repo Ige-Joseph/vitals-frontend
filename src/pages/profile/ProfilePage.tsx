@@ -11,7 +11,6 @@ import {
   CalendarSettings,
   CompletionCard,
   NotificationSettings,
-  UsageSettings,
   UserSummaryCard,
 } from './ProfileOverview'
 import {
@@ -19,7 +18,6 @@ import {
   EMPTY_PROFILE_FORM,
   type ProfileForm,
   type ProfileSectionKey,
-  type Usage,
   type UserProfile,
 } from './profile.types'
 import {
@@ -34,7 +32,6 @@ export function ProfilePage() {
   const [form, setForm] = useState<ProfileForm>(EMPTY_PROFILE_FORM)
   const [personId, setPersonId] = useState<string | undefined>()
   const [snapshot, setSnapshot] = useState<ProfileForm | null>(null)
-  const [usage, setUsage] = useState<Usage | null>(null)
   const [openSections, setOpenSections] = useState(CLOSED_PROFILE_SECTIONS)
   const [isLoadingProfile, setIsLoadingProfile] = useState(true)
   const [isEditing, setIsEditing] = useState(false)
@@ -58,7 +55,6 @@ export function ProfilePage() {
       .catch(() => setError('Could not load your profile. Please refresh.'))
       .finally(() => setIsLoadingProfile(false))
 
-    void api.get<Usage>('/api/v1/usage').then(setUsage).catch(() => undefined)
 
   }, [])
 
@@ -150,7 +146,6 @@ export function ProfilePage() {
       />
       <PlanSection open={openSections.plan} onToggle={() => toggleSection('plan')} />
       <HealthSummarySection open={openSections.report} onToggle={() => toggleSection('report')} personId={personId} personName={`${form.firstName} ${form.lastName}`.trim() || undefined} />
-      <UsageSettings usage={usage} open={openSections.usage} onToggle={() => toggleSection('usage')} />
 
       <ProfileDetails
         editing={isEditing}

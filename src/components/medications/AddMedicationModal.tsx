@@ -7,7 +7,6 @@ import { Button, Input, StatusBanner } from '@/components/ui'
 import { usePushNotifications } from '@/hooks/usePushNotifications'
 
 import { FREQUENCIES } from './medication.types'
-import { AiMedicationAssistant } from './AiMedicationAssistant'
 
 export function AddMedicationModal({
   onSuccess,
@@ -31,8 +30,6 @@ export function AddMedicationModal({
   const [error, setError] = useState('')
   const [pushRequested, setPushRequested] = useState(false)
   const [customTimes, setCustomTimes] = useState<string[]>(['08:00'])
-  const [aiDraftId, setAiDraftId] = useState<string | null>(null)
-  const [aiTranscript, setAiTranscript] = useState<string | null>(null)
 
   const submittingRef = useRef(false)
 
@@ -56,37 +53,6 @@ export function AddMedicationModal({
 
   const setField = (key: string, value: string | number) => {
     setForm((current) => ({ ...current, [key]: value }))
-  }
-
-  const handleAiDraftReady = (payload: {
-    draftId: string
-    draft: {
-      name?: string
-      dosage?: string
-      frequency?: string
-      startDate?: string
-      durationDays?: number
-      customTimes?: string[]
-      instructions?: string | null
-    }
-    transcript?: string | null
-  }) => {
-    setAiDraftId(payload.draftId)
-    setAiTranscript(payload.transcript ?? null)
-
-    setForm((current) => ({
-      ...current,
-      name: payload.draft.name ?? current.name,
-      dosage: payload.draft.dosage ?? current.dosage,
-      frequency: payload.draft.frequency ?? current.frequency,
-      startDate: payload.draft.startDate ?? current.startDate,
-      durationDays: payload.draft.durationDays ?? current.durationDays,
-      instructions: payload.draft.instructions ?? current.instructions,
-    }))
-
-    if (payload.draft.customTimes?.length) {
-      setCustomTimes(payload.draft.customTimes)
-    }
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -124,7 +90,6 @@ export function AddMedicationModal({
         durationDays: Number(form.durationDays),
         customTimes,
         instructions: form.instructions.trim() || undefined,
-        aiDraftId: aiDraftId ?? undefined,
       })
 
       onSuccess()
@@ -245,7 +210,7 @@ export function AddMedicationModal({
                   marginTop: '0.25rem',
                 }}
               >
-                Use AI or fill the details manually.
+                Enter the instructions you were given. Voice recording and automatic drafts are paused.
               </p>
             </div>
 
@@ -312,42 +277,6 @@ export function AddMedicationModal({
           </div>
 
           {error && <StatusBanner type="error" message={error} />}
-
-          <div style={{ overflow: 'visible' }}>
-            <AiMedicationAssistant onDraftReady={handleAiDraftReady} />
-          </div>
-
-          {aiTranscript && (
-            <div
-              style={{
-                background: 'var(--surface-container)',
-                border: '1px solid var(--outline-variant)',
-                borderRadius: 'var(--radius-xl)',
-                padding: '0.9rem 1rem',
-              }}
-            >
-              <p
-                style={{
-                  fontSize: '0.75rem',
-                  fontWeight: 800,
-                  color: 'var(--primary)',
-                  marginBottom: '0.35rem',
-                }}
-              >
-                Vitals heard
-              </p>
-
-              <p
-                style={{
-                  fontSize: '0.85rem',
-                  color: 'var(--on-surface-variant)',
-                  lineHeight: 1.55,
-                }}
-              >
-                "{aiTranscript}"
-              </p>
-            </div>
-          )}
 
           <form
             id="add-medication-form"
